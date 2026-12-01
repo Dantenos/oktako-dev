@@ -155,7 +155,11 @@ export function creerTasse({ scene, mouvementReduit, annoncer, son, auRetour, fi
     const voir = document.createElement('button'); voir.type = 'button'; voir.className = 'tako-bouton tasse__film-passer tasse__film-bouton'; voir.hidden = true;
     voir.dataset.version = 'complet'; voir.textContent = 'Voir le film';
     voir.addEventListener('click', () => { voir.hidden = true; lancerFilm(true); });
-    d.append(attente, passer, voir);
+    // À la fin du film (vu ou passé) : « Revoir le film » le relance, dans la même nuit (demande du 27/11 : « pouvoir le revoir »).
+    const revoir = document.createElement('button'); revoir.type = 'button'; revoir.className = 'tako-bouton tasse__film-revoir'; revoir.hidden = true;
+    revoir.textContent = 'Revoir le film';
+    revoir.addEventListener('click', () => revoirFilm());
+    d.append(attente, passer, voir, revoir);
     return d;
   }
   // Le bouton « Voir le film » (mouvement réduit, après le sucre) : seul dans la commande, sans « Passer » tant que rien ne joue.
@@ -178,17 +182,27 @@ export function creerTasse({ scene, mouvementReduit, annoncer, son, auRetour, fi
     for (const a of liens) a.hidden = true;
     if (lienCarte) lienCarte.hidden = true;
     if (lecture) {
-      lecture.querySelector('.tasse__film-bouton').hidden = true;
+      lecture.querySelector('.tasse__film-bouton').hidden = true; lecture.querySelector('.tasse__film-revoir').hidden = true;
       const passer = lecture.querySelector('.tasse__film-passer:not(.tasse__film-bouton)');
       passer.hidden = false; lecture.hidden = false; passer.focus({ preventScroll: true });
     }
     const ok = await f.jouer({ hote: racine, complet: true, attente: attendre, depart: Promise.resolve(chute).then(() => true) });
-    if (lecture) lecture.hidden = true;
+    // Arrivé à la fin, jouer() a déjà montré « Revoir le film » (mt:film-fin) : la commande reste.
+    if (lecture && racine?.dataset.film !== 'fin') lecture.hidden = true;
     if (ok || !racine || phase !== 'arrivee') return ok;
     for (const a of liens) a.hidden = false;
     if (carteVue) lienCarte.hidden = false;
     annoncer('Le film ne peut pas être lu pour l’instant. La mousse est revenue.');
     return false;
+  }
+  // « Revoir le film » : la scène finale s'efface, la pièce reprend sous le film, et le même lecteur repart (la nuit et le son coupé
+  // restent ceux du film : rien ne clignote entre deux lectures).
+  function revoirFilm() {
+    if (!racine || phase !== 'arrivee' || !film()?.rejouer?.()) return;
+    finFilm?.fermer(); finFilm = null; delete racine.dataset.film;
+    if (piecePausee) { piecePausee = false; scene()?.pause(false); }
+    racine.querySelector('.tasse__aide').textContent = texteEchap('Choisissez une phrase de mousse · Échap pour revenir');
+    lancerFilm(true);
   }
   async function entrer() {
     if (phase !== 'repos' || !scene() || !(propositions().length || avecSucre())) return;
@@ -262,7 +276,11 @@ export function creerTasse({ scene, mouvementReduit, annoncer, son, auRetour, fi
     finFilm = creerFinFilm({ hote: racine, image: detail.image, format: detail.format, propositions: rendezVous, libelleRendezVous: modele.dataset.flaqueRendezVous,
       immediat: detail.passe, flaque, mouvementReduit });
     racine.dataset.film = 'fin';
-    if (lecture) lecture.hidden = true;
+    if (lecture) {
+      // Seul « Revoir le film » reste dans la commande : ni chargement ni « Passer » sur la scène finale.
+      for (const b of lecture.children) b.hidden = !b.classList.contains('tasse__film-revoir');
+      lecture.hidden = false;
+    }
     racine.querySelector('.tasse__aide').textContent = texteEchap('Choisissez une phrase dans la flaque · Échap pour revenir');
     // L'image décodée est déjà posée : le compositeur peut rendre la pièce derrière elle sans changer le fond final.
     scene()?.film?.cacher();
@@ -271,7 +289,7 @@ export function creerTasse({ scene, mouvementReduit, annoncer, son, auRetour, fi
     const fin = finFilm;
     requestAnimationFrame(() => requestAnimationFrame(() => { if (finFilm === fin && phase === 'arrivee') { scene()?.pause(true); piecePausee = true; } }));
     retour.focus({ preventScroll: true });
-    annoncer('Le café est renversé. Choisissez une phrase dans la flaque.');
+    annoncer(`Le café est renversé. Choisissez une phrase dans la flaque.${lecture ? ' « Revoir le film », en haut à droite, le relance.' : ''}`);
   });
   document.addEventListener('keydown', (e) => {
     if (phase === 'repos') return;
@@ -285,7 +303,10 @@ export function creerTasse({ scene, mouvementReduit, annoncer, son, auRetour, fi
     // Boucle courte dans le dialogue : retour, puis les propositions une fois écrites, puis le sucre.
     e.preventDefault();
     const filmBoutons = lecture && !lecture.hidden ? [...lecture.querySelectorAll('button')].filter((b) => !b.hidden) : [];
-    const ordre = [retour, ...filmBoutons, ...(finFilm?.liens || []).filter((a) => a.tagName === 'A'), ...liens.filter((a) => !a.hidden && a.tagName === 'A'), ...(boutonSucre && !boutonSucre.hidden ? [boutonSucre] : [])].filter(Boolean);
+    // À la fin, l'écriture de la flaque (le rendez-vous) passe avant « Revoir le film » : l'appel d'abord, le bis ensuite.
+    const ordre = [retour, ...(finFilm?.liens || []).filter((a) => a.tagName === 'A'), ...filmBoutons, ...liens.filter((a) => !a.hidden && a.tagName === 'A'), ...(boutonSucre && !boutonSucre.hidden ? [boutonSucre] : [])]
+      // Un élément encore invisible (l'écriture de la flaque pendant sa préparation) refuse le focus : le sauter, sinon Tab reste sur place.
+      .filter((x) => x && (!x.checkVisibility || x.checkVisibility({ visibilityProperty: true })));
     const j = ordre.indexOf(document.activeElement) + (e.shiftKey ? -1 : 1);
     ordre[(j + ordre.length) % ordre.length]?.focus();
   }, true);
@@ -297,7 +318,7 @@ export function creerTasse({ scene, mouvementReduit, annoncer, son, auRetour, fi
     entrer, revenir, preparer, reglerMouvement,
     // Sans proposition servie (rendez-vous non publié), la tasse n'est qu'un objet du décor.
     get disponible() { return toutes().some((p) => p.tagName === 'A'); },
-    etat: () => ({ phase, sucre, film: lecture ? { cache: lecture.hidden, attente: !lecture.querySelector('.tasse__film-attente').hidden, passer: lecture.querySelector('.tasse__film-passer:not(.tasse__film-bouton)').textContent, voir: !lecture.querySelector('.tasse__film-bouton').hidden } : null, boutonSucre: boutonSucre ? { cache: boutonSucre.hidden, rect: boutonSucre.getBoundingClientRect().toJSON() } : null,
+    etat: () => ({ phase, sucre, film: lecture ? { cache: lecture.hidden, attente: !lecture.querySelector('.tasse__film-attente').hidden, passer: lecture.querySelector('.tasse__film-passer:not(.tasse__film-bouton)').textContent, voir: !lecture.querySelector('.tasse__film-bouton').hidden, revoir: !lecture.querySelector('.tasse__film-revoir').hidden } : null, boutonSucre: boutonSucre ? { cache: boutonSucre.hidden, rect: boutonSucre.getBoundingClientRect().toJSON() } : null,
       liens: liens.map((a) => ({ href: a.href || null, balise: a.tagName, texte: a.textContent, cache: a.hidden, rect: a.getBoundingClientRect().toJSON() })) }),
     get active() { return phase !== 'repos'; },
     // Pour les essais : la fin du film en cours (null hors de la fin).

@@ -594,7 +594,7 @@ html.mouvement-reduit .tasse__aide { transition: none; }
 /* Le film part au sucre : en haut à droite, en miroir du retour, « Passer · Échap » reste en vue du geste du sucre à la scène finale. */
 .tasse__film { position: absolute; z-index: 2; top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); display: flex; gap: 8px; align-items: center; }
 .tasse__film[hidden], .tasse__film [hidden] { display: none; }
-.tasse__film-passer { min-height: 44px; background: #10242ee8; color: #f2e5d1; border: 1px solid #9da9a0; box-shadow: 0 4px 24px #0006; font: 12px/1.4 var(--mt-police-ui); }
+.tasse__film-passer, .tasse__film-revoir { min-height: 44px; background: #10242ee8; color: #f2e5d1; border: 1px solid #9da9a0; box-shadow: 0 4px 24px #0006; font: 12px/1.4 var(--mt-police-ui); }
 .tasse__film-attente { display: flex; gap: 10px; align-items: center; margin: 0; padding: 6px 12px; border-radius: 999px; background: #030608c8; color: #d4d7d0; font: 12px/1.4 var(--mt-police-ui); }
 /* Écran étroit : « Passer » en haut, à droite du retour ; l'étiquette du chargement dessous, sans chevaucher le retour. */
 @media (max-width: 760px) { .tasse__film { flex-direction: column; align-items: flex-end; } .tasse__film-attente { order: 1; } }
@@ -1009,3 +1009,7 @@ html:not(.sans-js) .intro__rencontre-lien { display: none; }
 .presentation-video video { display: block; width: 100%; max-height: calc(100dvh - 11rem); background: var(--mt-scene-nuit); }
 .presentation-video__fermer { display: block; margin: .75rem 0 0 auto; min-height: 48px; min-width: 48px; padding: .5rem 1rem; background: var(--mt-scene-papier); color: var(--mt-scene-nuit); border: 0; border-radius: .3rem; cursor: pointer; }
 .presentation-video__fermer:focus-visible { outline: 3px solid var(--mt-focus-scene); outline-offset: 3px; }
+/* La page du film (film.html) : le lecteur natif à la largeur du texte, sans dépasser l'écran ; noir de salle autour de l'image. */
+.film-page__lecteur { margin: 1.2rem 0; }
+.film-page__video { display: block; width: 100%; height: auto; max-height: calc(100dvh - 9rem); background: var(--mt-scene-nuit); border-radius: .3rem; }
+.film-page__lecteur figcaption { margin-top: .5rem; }

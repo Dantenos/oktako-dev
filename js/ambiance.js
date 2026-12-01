@@ -34,6 +34,10 @@ export function creerAmbiance({ annoncer, son, mouvementReduit = () => false }) 
   // Un choix à la main (moment ou météo) arrête le cycle : la météo reste celle du moment du choix. « Auto » sur les
   // deux lignes le relance.
   let figee = null;
+  // Le film du café (lot film-toujours-nuit, 27/11) : il a été tourné de nuit, et la scène cuite y passe le temps du film. C'est une
+  // imposition du MÊME moteur (etat → rafraichir → scene.ambiance), jamais un second chemin : les tics de l'horloge la respectent, et
+  // la relâcher rend le ciel du visiteur. `retenu` : l'état d'avant, que le mouvement réduit (rien ne change de soi-même) doit retrouver.
+  let imposee = null, retenu = null, panne = false;
   // Le module entier compte comme « dedans » : choisir une vignette ne referme pas la météo ouverte.
   const racine = $('#ciel-choix'), panneau = $('#ciel-panneau'), bouton = $('#ciel-ouvrir'), ligneEtat = $('#ciel-etat');
   const boutonReel = $('[data-ciel-reelle]');
@@ -41,13 +45,13 @@ export function creerAmbiance({ annoncer, son, mouvementReduit = () => false }) 
 
   // Mouvement réduit : l'ambiance et la météo restent celles déjà posées (seule l'heure de l'écran avance).
   const etat = () => {
-    const fixe = mouvementReduit() && courant ? courant : null;
-    return etatDuCiel(maintenant(), fuseau, { ambiance: choix.ambiance || fixe?.ambiance, meteo: choix.meteo || reelle?.meteo || figee || fixe?.meteo });
+    const fixe = mouvementReduit() && courant ? (retenu || courant) : null;
+    return etatDuCiel(maintenant(), fuseau, { ambiance: imposee || choix.ambiance || fixe?.ambiance, meteo: choix.meteo || reelle?.meteo || figee || fixe?.meteo });
   };
 
   function decrire(e) {
     if (!ligneEtat) return;
-    const quoi = choix.ambiance ? `${NOMS_AMBIANCE[e.ambiance]} (choisie)` : `${NOMS_MOMENT[e.moment]} à ${e.heure}, d’après l’horloge de votre appareil`;
+    const quoi = imposee ? `${NOMS_AMBIANCE[e.ambiance]}, le temps du film` : choix.ambiance ? `${NOMS_AMBIANCE[e.ambiance]} (choisie)` : `${NOMS_MOMENT[e.moment]} à ${e.heure}, d’après l’horloge de votre appareil`;
     const temps = choix.meteo ? `${NOMS_METEO[e.meteo]} (choisie)` : reelle ? `${NOMS_METEO[e.meteo]}, météo réelle (Open-Meteo)`
       : figee ? `${NOMS_METEO[e.meteo]}, figée par votre choix` : `${NOMS_METEO[e.meteo]}, change toutes les 4 min 20 s`;
     ligneEtat.textContent = `${quoi} · ${temps}.`;
@@ -73,9 +77,12 @@ export function creerAmbiance({ annoncer, son, mouvementReduit = () => false }) 
     scene.horloge(e.heure);
     if (courant && courant.ambiance === e.ambiance && courant.meteo === e.meteo && JSON.stringify(courant.speciales) === JSON.stringify(e.speciales) && courant.saison === e.saison && courant.lune.visible === e.lune.visible) return e;
     try {
-      await scene.ambiance(e, { duree });
-      courant = e;
+      const r = await scene.ambiance(e, { duree });
+      // Une demande remplacée en vol (un tic de l'horloge pendant le téléchargement) rend la scène telle qu'elle est : `courant` ne
+      // doit pas croire l'ambiance posée, sinon la demande suivante, jugée inutile, ne la poserait jamais.
+      if (!r || r.ambiance === e.ambiance) courant = e;
     } catch (err) {
+      panne = true;
       // Un jeu de textures qui ne vient pas (réseau, ancien cache) : le panneau ne prétend pas l'avoir, le ciel reste celui qu'on voit.
       console.warn('Ambiance indisponible :', err);
       const perdue = choix.ambiance === e.ambiance;
@@ -162,5 +169,28 @@ export function creerAmbiance({ annoncer, son, mouvementReduit = () => false }) 
     async horloge(iso) { decalage = Date.parse(iso) - Date.now(); planifier(); return rafraichir({ duree: 0 }); },
     rafraichir,
     surTonnerre: () => son()?.tonnerre?.(),
+    // Le film du café : la scène passe dans son ambiance (fondu ordinaire ; d'un coup en mouvement réduit, scene.ambiance s'en charge).
+    // Rend true quand la scène y est vraiment (son jeu de textures posé), false si ce jeu ne vient pas (réseau) : le film n'y joue pas.
+    async imposer(nom) {
+      if (!imposee) retenu = courant;
+      imposee = nom;
+      // Trois essais au plus : une demande peut être remplacée en vol par un tic de l'horloge, qui vise la même ambiance.
+      for (let k = 0; k < 3 && imposee === nom; k++) {
+        panne = false;
+        await rafraichir();
+        if (scene?.etatDuCiel?.().ambiance === nom) return true;
+        if (panne) break;
+      }
+      return false;
+    },
+    // Le film fini (retour au bureau, panne) : le ciel redevient celui du visiteur, en fondu ; en mouvement réduit, celui d'avant le film.
+    async relacher() {
+      if (!imposee) return etat();
+      imposee = null;
+      const e = await rafraichir();
+      retenu = null;
+      return e;
+    },
+    get imposee() { return imposee; },
   };
 }

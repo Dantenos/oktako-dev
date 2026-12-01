@@ -3,7 +3,10 @@
 // finition que la pièce cuite. Son image 0 est la vue du dessus du site : rien ne saute au départ.
 //
 // AU SUCRE, POUR TOUS (décision de l'utilisateur du 16/11, 15 h 50 et 15 h 52, « coûte que coûte », « pour tout le monde ») : quand le
-// sucre fond, le FILM ENTIER part tout seul, dans le seul format de l'écran, mouvement réduit compris. Rien ne se télécharge avant le
+// sucre fond, le FILM ENTIER part tout seul, dans le seul format de l'écran (en mouvement réduit, au bouton « Voir le film » : décision du
+// 18/11, js/tasse.js). DANS TOUTES LES AMBIANCES (décision du 27/11 : de jour, le visiteur croyait l'animation cassée) : le film a été
+// tourné de nuit, la scène cuite y passe d'abord, par le moteur du ciel (ciel.imposer, fondu ordinaire, d'un coup en mouvement réduit),
+// pendant le téléchargement ; le ciel du visiteur revient au retour au bureau (ciel.relacher). Rien ne se télécharge avant le
 // geste du sucre (la première visite ne s'alourdit pas) ; le téléchargement part au geste, le film à l'impact, son image 0 étant la vue
 // du dessus à cet instant. Pendant le chargement comme pendant la lecture, on peut toujours passer (bouton « Passer », Échap, un clic
 // sur le film) : la scène finale paraît, sa dernière image et le lien dans la flaque, sans attendre la vidéo. Son refusé : la MÊME
@@ -26,10 +29,11 @@ export function lireAnnonce(d = {}) {
 }
 
 // surPret({ format }) : le film est chargé et va partir ; la fin peut précharger ce qui lui sert (le masque de la flaque, js/flaque.js).
-export function creerFilmCafe({ adresse, annonce = {}, scene, annoncer, sons = {}, surPret = null }) {
+// ciel : { imposer(nom) → promesse de true quand la scène y est, relacher() } (js/ambiance.js) ; sans lui, le film ne part que dans son ambiance.
+export function creerFilmCafe({ adresse, annonce = {}, scene, annoncer, sons = {}, surPret = null, ciel = null }) {
   const a = lireAnnonce(annonce);
   let meta = null, metaCharge = null, video = null, image = null, format = null, cle = null, version = null;
-  let phase = 'repos', jeton = 0, finir = null, passe = false, issue = null, saute = false, sonCoupe = false;
+  let phase = 'repos', jeton = 0, finir = null, passe = false, issue = null, saute = false, sonCoupe = false, cielImpose = false;
 
   const base = () => new URL(adresse, document.baseURI);
   // film.json une fois par visite ; une panne réseau laisse réessayer à la demande suivante.
@@ -54,7 +58,6 @@ export function creerFilmCafe({ adresse, annonce = {}, scene, annoncer, sons = {
   async function charger(complet, j) {
     const m = await lireMeta();
     if (j !== jeton) return false;
-    if (m.ambiances && !m.ambiances.includes(scene()?.etatDuCiel?.().ambiance)) return false;
     choisir(m, complet);
     if (video?.dataset.version !== `${cle}:${version}`) {
       lacher();
@@ -104,12 +107,25 @@ export function creerFilmCafe({ adresse, annonce = {}, scene, annoncer, sons = {
         image = img;
       }
       meta = m;
-    } catch { if (j === jeton) { phase = 'repos'; issue = 'panne'; } return false; }
+    } catch { if (j === jeton) { phase = 'repos'; issue = 'panne'; rendreCiel(); } return false; }
     try { surPret?.({ format: cle }); } catch { /* un préchargement raté laisse la fin à son repli */ }
     phase = 'fin'; passe = true; issue = 'passe';
     document.dispatchEvent(new CustomEvent('mt:film-fin', { detail: { fin: meta.fin, image, format, passe: true, version } }));
     return true;
   }
+  // L'ambiance du film : celle du moment si le film y a été tourné (elle est seulement tenue, l'horloge ne la change plus), sinon la
+  // première de film.json. L'annonce du gabarit suffit, sans requête ; à défaut, film.json (déjà demandé par charger).
+  async function basculer() {
+    const liste = a.ambiances || (await lireMeta()).ambiances;
+    if (!liste || !ciel?.imposer) return true;
+    const ici = scene()?.etatDuCiel?.().ambiance;
+    cielImpose = true;
+    return ciel.imposer(liste.includes(ici) ? ici : liste[0]);
+  }
+  // Le ciel du visiteur revient (retour au bureau, panne) ; jamais à la fin du film : la scène finale est de nuit, comme « Revoir ».
+  function rendreCiel() { if (!cielImpose) return; cielImpose = false; try { ciel?.relacher?.(); } catch { /* le ciel garde la nuit */ } }
+  // Jamais un film hors de son ambiance : la première image raccorde à une vue du dessus de nuit (film.json, teinte et raccord mesurés).
+  const dansSonAmbiance = (m, s) => !m?.ambiances || m.ambiances.includes(s?.etatDuCiel?.().ambiance);
   function surClic(e) { if (phase === 'film') { e.preventDefault(); e.stopPropagation(); passer(); } }
 
   return {
@@ -117,21 +133,21 @@ export function creerFilmCafe({ adresse, annonce = {}, scene, annoncer, sons = {
     get phase() { return phase; },
     // Une adresse voisine de film.json (le masque de la flaque, flaque.json) ; null sans film publié.
     fichier(nom) { return adresse ? new URL(nom, base()).href : null; },
-    // Le film peut-il partir au sucre ? Sans rien télécharger : publié, et dans son ambiance (le gabarit du build l'annonce).
-    disponible() { return !!adresse && (!a.ambiances || a.ambiances.includes(scene()?.etatDuCiel?.().ambiance)); },
+    // Le film peut-il partir au sucre ? Sans rien télécharger : publié suffit, dans toute ambiance (jouer() fait passer la scène dans la sienne).
+    disponible() { return !!adresse; },
     // Au geste du sucre, pour tous. depart : la promesse de l'impact (le film raccorde à la vue du dessus à cet instant).
     // attente(true|false) : le chargement commence, ou se termine. false : film absent ou en panne, la mousse garde ses propositions.
     async jouer({ hote, complet = true, attente, depart = null } = {}) {
       if (!adresse || phase !== 'repos') return false;
       const j = ++jeton; phase = 'attente'; issue = null; saute = false; attente?.(true);
       let pret = false;
-      // Le téléchargement part tout de suite ; le film attend en plus l'impact du sucre. « Passer » libère l'attente (finir).
-      try { pret = await Promise.race([Promise.all([charger(complet, j), depart]).then(([p]) => p), new Promise((ok) => { finir = () => ok(false); })]); } catch { pret = false; }
+      // Le téléchargement et la bascule vers la nuit partent tout de suite ; le film attend en plus l'impact du sucre. « Passer » libère l'attente (finir).
+      try { pret = await Promise.race([Promise.all([charger(complet, j), depart, basculer()]).then(([p, , nuit]) => p && nuit), new Promise((ok) => { finir = () => ok(false); })]); } catch { pret = false; }
       finir = null; attente?.(false);
       if (j !== jeton) return false;
       if (saute) return finSansFilm(j, complet);
       const s = scene();
-      if (!pret || !s?.film) { phase = 'repos'; issue = 'panne'; lacher(); return false; }
+      if (!pret || !s?.film || !dansSonAmbiance(meta, s)) { phase = 'repos'; issue = 'panne'; lacher(); rendreCiel(); return false; }
       try { surPret?.({ format: cle }); } catch { /* un préchargement raté laisse la fin à son repli */ }
       phase = 'fondu';
       // Le son s'éteint d'abord ; l'image ne part qu'ensuite. L'arrêt le rend même si le visiteur repart avant la première image.
@@ -164,7 +180,7 @@ export function creerFilmCafe({ adresse, annonce = {}, scene, annoncer, sons = {
       const d = meta.depart;
       // La teinte de l'ambiance (film.json, mesurée au raccord) et le fondu enchaîné sur l'image fixe du départ.
       const teinte = meta.teinte?.[s.etatDuCiel?.().ambiance] || meta.teinte?.defaut || [1, 1, 1];
-      if (!s.film.montrer(video, { distance: distanceDepart(d), champ: d.champ, rapport: format.largeur / format.hauteur, teinte, fondu: meta.fondu ?? 8 / 24 })) { video.pause(); phase = 'repos'; if (sonCoupe) { sonCoupe = false; sons.rendre?.(); } return false; }
+      if (!s.film.montrer(video, { distance: distanceDepart(d), champ: d.champ, rapport: format.largeur / format.hauteur, teinte, fondu: meta.fondu ?? 8 / 24 })) { video.pause(); phase = 'repos'; if (sonCoupe) { sonCoupe = false; sons.rendre?.(); } rendreCiel(); return false; }
       phase = 'film';
       hote?.addEventListener('pointerdown', surClic, true);
       annoncer?.('Le film : la pieuvre renverse le café. « Passer », Échap ou un clic pour passer.');
@@ -178,6 +194,13 @@ export function creerFilmCafe({ adresse, annonce = {}, scene, annoncer, sons = {
       return true;
     },
     passer,
+    // « Revoir le film », depuis sa fin : le lecteur revient au repos SANS rendre le ciel ni le son (ni retour du jour, ni musique entre
+    // deux) ; jouer() repart ensuite sur la même vidéo, déjà là (aucun second téléchargement si elle a été lue jusqu'au bout).
+    rejouer() {
+      if (phase !== 'fin') return false;
+      ++jeton; finir?.(); finir = null; video?.pause(); scene()?.film?.cacher(); phase = 'repos';
+      return true;
+    },
     // Échap : pendant le chargement ou le film, il le passe (true : la touche est prise) ; ensuite, il laisse revenir au bureau.
     presser() { return passer(); },
     reglerSon() { if (video) video.muted = !sons.autorise?.(); },
@@ -188,6 +211,7 @@ export function creerFilmCafe({ adresse, annonce = {}, scene, annoncer, sons = {
       if (enAttente) lacher(); else video?.pause();
       if (phase !== 'repos' && !enAttente) scene()?.film?.cacher();
       if (sonCoupe) { sonCoupe = false; sons.rendre?.(); }
+      rendreCiel();
       phase = 'repos';
     },
     // Pour les essais.

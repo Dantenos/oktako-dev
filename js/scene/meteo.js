@@ -236,7 +236,10 @@ export function creerCiel({ scene, D, atelier, ville, loin, telephone, texDoux, 
   let pluieVue = null, vitreVue = null;
   let etat = null, effets = [], reglages = { mouvementReduit: false, effets: true }, debutOrage = 0, graineOrage = 1, eclairs = [], tonnerre = null, dernierEclair = -1;
   const journal = [];
-  const fondu = { de: 0, duree: 0, jeu: null, fin: null };
+  const fondu = { t: 0, duree: 0, jeu: null, fin: null };
+  // Le mélange de la dernière image rendue (0 à 1), pour les essais : un fondu doux en montre au moins un intermédiaire, une bascule
+  // d'un coup aucun, quelle que soit la cadence.
+  let progres = null;
 
   function appliquer(e, r = reglages) {
     etat = e; reglages = r;
@@ -299,9 +302,13 @@ export function creerCiel({ scene, D, atelier, ville, loin, telephone, texDoux, 
     u.uEclair.value = e;
     // Fondu entre deux jeux cuits (pièce et ville).
     if (fondu.jeu) {
-      const f = fondu.duree > 0 ? Math.min(1, (performance.now() - fondu.de) / fondu.duree) : 1;
+      // Le fondu suit le temps des images, d'au plus un sixième de sa durée par image : une image lente (rendu logiciel, téléphone
+      // faible : 1,5 s par image au retour de la tasse, le 27/11) le ferait tenir en une seule, un saut. Il dure alors plus, sans sauter.
+      if (fondu.duree > 0) fondu.t = Math.min(fondu.duree, fondu.t + Math.min(dt * 1000, fondu.duree / 6));
+      const f = fondu.duree > 0 ? fondu.t / fondu.duree : 1;
       const lisse = f * f * (3 - 2 * f);
       u.uFondu.value = lisse; for (const m of materiaux()) m.userData.fondu.uFondu.value = lisse;
+      progres = lisse;
       if (f >= 1) terminerFondu();
     }
     return e;
@@ -311,7 +318,7 @@ export function creerCiel({ scene, D, atelier, ville, loin, telephone, texDoux, 
   let jeuCourant = atelier.jeu;
   function fondreVers(jeu, duree) {
     if (fondu.jeu) terminerFondu();
-    fondu.jeu = jeu; fondu.de = performance.now(); fondu.duree = duree;
+    fondu.jeu = jeu; fondu.t = 0; fondu.duree = duree; progres = 0;
     dehors.uniforms.tSuivante.value = jeu.dehors; ville.suivante(jeu.nom);
     scene.traverse((o) => { if (o.isMesh && o.material?.userData?.fondu) o.material.userData.fondu.tSuivante.value = jeu.atlas[o.userData.atlas] || o.material.map; });
     return new Promise((ok) => { fondu.fin = ok; });
@@ -322,13 +329,14 @@ export function creerCiel({ scene, D, atelier, ville, loin, telephone, texDoux, 
     scene.traverse((o) => { if (o.isMesh && o.material?.userData?.fondu) { const f = o.material.userData.fondu; o.material.map = jeu.atlas[o.userData.atlas] || o.material.map; f.uFondu.value = 0; f.tSuivante.value = null; } });
     // L'ancien jeu quitte la mémoire graphique (il reste dans le cache HTTP si l'on y revient).
     if (jeuCourant && jeuCourant !== jeu) { for (const t of Object.values(jeuCourant.atlas)) t.dispose(); jeuCourant.dehors.dispose(); }
-    jeuCourant = jeu; fondu.jeu = null; const fin = fondu.fin; fondu.fin = null; fin?.();
+    jeuCourant = jeu; fondu.jeu = null; progres = null; const fin = fondu.fin; fondu.fin = null; fin?.();
   }
 
   return {
     appliquer, image, fondreVers,
     get effets() { return effets; },
     get enFondu() { return !!fondu.jeu; },
+    get progresFondu() { return progres; },
     get jeu() { return jeuCourant?.nom; },
     teintes: (amb) => TEINTES[amb],
     reglerPluie(pluie, materiauVitre, ambiance) {

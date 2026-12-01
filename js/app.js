@@ -137,7 +137,9 @@ const tasse = creerTasse({ scene: () => scene, mouvementReduit: () => etat.mouve
 const filmCafe = creerFilmCafe({ adresse: document.getElementById('cafe-propositions')?.dataset.film, annonce: document.getElementById('cafe-propositions')?.dataset,
   surPret: ({ format }) => prechargerFlaque(filmCafe.fichier('flaque.json'), format),
   scene: () => scene, mouvementReduit: () => etat.mouvementReduit,
-  annoncer: annonce, sons: { couper: () => sonsFilm.couper(), rendre: () => sonsFilm.rendre(), autorise: () => etat.son } });
+  annoncer: annonce, sons: { couper: () => sonsFilm.couper(), rendre: () => sonsFilm.rendre(), autorise: () => etat.son },
+  // Le film a été tourné de nuit : la scène y passe par le moteur du ciel, et le ciel du visiteur revient au retour (lot film-toujours-nuit).
+  ciel: { imposer: (nom) => ambiance.imposer(nom), relacher: () => ambiance.relacher() } });
 let ignorerPop = false;
 const tiroir = creerTiroir({ scene: () => scene, lire: (id) => window.__MT_CONTENU?.[id === 'tiroir:objectifs2' ? 'objectifs2' : 'objectifs'] || [], mouvementReduit: () => etat.mouvementReduit, annoncer: annonce, son: () => (etat.son ? son : null),
   auRetour: () => { etat.vue = etat.scene === 'prete' ? 'exploration' : 'accueil'; appliquer(); cadrerScene(); } });

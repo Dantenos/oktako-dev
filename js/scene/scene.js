@@ -1443,6 +1443,9 @@ export async function creerScene({ conteneur, contenu, rappels, ciel: cielInitia
     if (e.ambiance !== ciel.jeu) {
       const jeu = await chargerJeu(baseModele, D, e.ambiance, { leger });
       if (n !== demandeCiel) { for (const t of Object.values(jeu.atlas)) t.dispose(); jeu.dehors.dispose(); return etatDuCiel(); }
+      // Les atlas montent vers le processeur graphique AVANT que l'horloge du fondu parte : sinon la première image du fondu les
+      // monte, et sous rendu logiciel elle durait plus que le fondu (2 s mesurées le 27/11 pour 1,2 s) : le fondu devenait un saut.
+      for (const t of [...Object.values(jeu.atlas), jeu.dehors]) renderer.initTexture(t);
       const fin = ciel.fondreVers(jeu, reglages.mouvementReduit ? 0 : duree);
       demarrer(); appliquerCiel(e);
       await fin;
@@ -1460,7 +1463,7 @@ export async function creerScene({ conteneur, contenu, rappels, ciel: cielInitia
     demarrer();
   }
   function etatDuCiel() {
-    return { ambiance: ciel.jeu, demandee: etatCiel?.ambiance, meteo: etatCiel?.meteo, effets: [...ciel.effets], enFondu: ciel.enFondu, eclair: eclairCourant,
+    return { ambiance: ciel.jeu, demandee: etatCiel?.ambiance, meteo: etatCiel?.meteo, effets: [...ciel.effets], enFondu: ciel.enFondu, progresFondu: ciel.progresFondu, eclair: eclairCourant,
       lampe: +piece.lampe.toFixed(3), ecran: +piece.ecran.toFixed(3), vapeur: +piece.vapeur.toFixed(3), heure: heureEcran,
       journalEclairs: ciel.journalEclairs(), eclairsPrevus: ciel.eclairsPrevus().slice(0, 12), images, lune: projeterCiel(...ciel.placeLune()) };
   }
