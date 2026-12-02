@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; font-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Politique de confidentialité de l'application EquiTribe, par MajorTakito.">
+<title>EquiTribe — confidentialité</title>
+<style>
+  :root { --encre: #1D1A17; --fond: #FFFDF6; --doux: #5f574d; --trait: #d8d0c2; --cerise: #D81E4B; }
+  @media (prefers-color-scheme: dark) { :root { --encre: #f4ebd8; --fond: #14110e; --doux: #b9ad9b; --trait: #3a332b; } }
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; line-height: 1.6; color: var(--encre); background: var(--fond); }
+  h1 { font-size: 1.7em; line-height: 1.2; margin-bottom: .2em; } h2 { font-size: 1.15em; margin-top: 1.8em; }
+  a { color: inherit; } small, .doux { color: var(--doux); } .signe { color: var(--cerise); font-size: 11px; }
+  table { border-collapse: collapse; width: 100%; font-size: .95em; } td, th { border: 1px solid var(--trait); padding: 6px 8px; text-align: left; vertical-align: top; }
+  .tableau { overflow-x: auto; }
+</style>
+</head>
+<body>
+<noscript><p>Sans JavaScript, l’adresse de contact figure dans les <a href="../../mentions-legales.html">mentions légales</a>. Without JavaScript, the contact address is in the <a href="../../mentions-legales.html">legal notice</a>.</p></noscript>
+
+<h1>EquiTribe : ce que l’application sait de vous</h1>
+<p class="signe">by MajorTakito</p>
+<p><small>Dernière mise à jour : 25 novembre 2026. Application Android <code>fr.majortakito.equitribe</code> et sa version web.
+Éditeur et responsable du traitement : Edouard Lantenois, entrepreneur individuel, qui publie sous le nom MajorTakito.
+Contact : <a class="b-mail" href="../../#contact" data-courriel="390e061b171ef0cbfdf2d4c6c5da92a5b8" data-courriel-texte>contact</a>.
+Adresse postale et autres mentions : <a href="../../mentions-legales.html">mentions légales</a>.</small></p>
+
+<p><b>En bref.</b> EquiTribe fonctionne sans compte, sans adresse e-mail, sans mot de passe, sans publicité et sans outil
+de mesure d’audience. Ce que vous saisissez reste sur votre téléphone tant que vous ne partagez pas votre foyer avec un
+autre téléphone. Le micro ne mesure qu’un niveau sonore, sur le téléphone, et n’enregistre rien. Cette version ne contient
+aucun achat.</p>
+
+<h2>1. Sur votre téléphone</h2>
+<p>Les deux prénoms, les tâches et leur roulement, la liste de courses, la garde, la charge mentale, les messages et les
+photos du fil, et les accords de Deux Voix sont enregistrés dans le stockage de l’application, sur votre téléphone.
+Désinstaller l’application, ou « Effacer ce téléphone » dans les Réglages, les supprime. La sauvegarde automatique
+d’Android est désactivée pour cette application : ces données ne partent pas dans la sauvegarde de votre compte Google.</p>
+
+<h2>2. Quand vous partagez votre foyer (Tribu)</h2>
+<p><b>État au 25 novembre 2026 : ce service n’est pas encore ouvert.</b> Tant qu’il ne l’est pas, aucune des données du
+§ 1 ne quitte votre téléphone : l’onglet Tribu indique que le serveur est injoignable. Cette page sera mise à jour, avec
+sa date en tête, avant l’ouverture du service, et donnera alors la durée de conservation des journaux techniques et des
+sauvegardes du serveur.</p>
+<p>Une fois le service ouvert, créer ou rejoindre une tribu envoie les données du § 1 à notre serveur
+(<code>equitribe.oktako.fr</code>, hébergé en France chez OVHcloud) pour les partager avec les téléphones qui détiennent
+votre code d’invitation, et avec eux seuls :</p>
+<div class="tableau"><table>
+<tr><th>Donnée</th><th>Pourquoi</th><th>Combien de temps</th></tr>
+<tr><td>Le contenu du foyer (prénoms, tâches, courses, garde, messages, photos choisies, accords)</td><td>Le partager entre vos téléphones</td><td>Tant que la tribu est utilisée ; une tribu sans aucune synchronisation pendant un an est supprimée avec tout son contenu</td></tr>
+<tr><td>Un identifiant aléatoire de tribu</td><td>Retrouver votre foyer sans compte nominatif</td><td>Comme le contenu</td></tr>
+<tr><td>L’empreinte de la clé propre à chaque téléphone, et le jour de sa première venue</td><td>Prouver quel téléphone écrit, et vous montrer dans l’onglet Tribu quels appareils sont entrés</td><td>Comme le contenu ; « Effacer ce téléphone » efface aussi sa clé</td></tr>
+</table></div>
+<p>La partie secrète de la clé est tirée sur le téléphone et ne le quitte pas. Le contenu n’est pas chiffré de bout en
+bout : l’exploitant technique du serveur pourrait le lire. Il n’est ni analysé, ni vendu, ni utilisé pour de la
+publicité. Le code d’invitation, et le QR qui le contient, ouvrent votre foyer à qui les détient : gardez-les entre vous,
+et ne les envoyez jamais par e-mail.</p>
+<h2 id="supprimer">Supprimer vos données</h2>
+<p>Il n’y a pas de compte : l’espace à supprimer est la tribu. <b>Dans l’application</b>, Réglages → « Supprimer toute
+la tribu » l’efface du serveur, avec tout son contenu, après confirmation ; une copie déjà présente sur l’autre téléphone
+peut y rester. « Effacer ce téléphone » retire de ce téléphone tout ce que l’application y garde. « Partir avec ma copie »
+coupe l’ancien code en gardant tout sur votre téléphone. <b>Sans l’application</b>, par exemple après l’avoir
+désinstallée : écrivez à
+<a class="b-mail" href="../../#contact" data-courriel="390e061b171ef0cbfdf2d4c6c5da92a5b8" data-courriel-texte>contact</a>
+en indiquant les prénoms du foyer et le jour de création approximatif, sans jamais joindre le code d’invitation ; la tribu
+est supprimée dans un délai d’un mois, après vérification qu’elle est bien la vôtre. Tant que le service de partage n’est
+pas ouvert, rien n’est sur nos serveurs : désinstaller l’application suffit à tout effacer.</p>
+
+<h2>3. Deux Voix et le micro</h2>
+<p>Deux Voix fonctionne sans micro. Si vous appuyez sur « Écoute », le micro sert seulement à mesurer, sur le téléphone
+et pendant la séance, le niveau sonore et si quelqu’un parle, pour signaler une voix qui monte nettement. Aucun son n’est
+enregistré, transmis ni reconnu ; ni la hauteur, ni le timbre, ni aucune caractéristique de votre voix ne sont calculés,
+et aucune donnée biométrique n’est traitée. Cette version ne propose pas d’étalonnage des voix. La fin d’une séance ne dit
+que sa durée, et si une voix est montée : l’application ne compte pas le temps de parole de chacun. Les réponses aux
+questions de sécurité ne sont écrites nulle part. Le micro se coupe à la fin de la séance et quand l’application passe en
+arrière-plan.</p>
+
+<h2>4. Les autres fonctions du téléphone</h2>
+<p>Le rappel quotidien est facultatif et local : il ne contient ni prénom, ni message, ni photo, et la permission de
+notification n’est demandée qu’à son activation. Le retour haptique est facultatif. Le partage n’envoie que le roulement
+affiché, par la feuille de partage du système, au destinataire que vous choisissez. Les photos passent par le sélecteur
+du système : l’application ne lit pas votre photothèque. La voix qui lit le protocole est la synthèse vocale de votre
+téléphone ; aucun son capté ne lui est transmis.</p>
+
+<h2>5. Ce qu’il n’y a pas</h2>
+<p>Pas de publicité, pas d’identifiant publicitaire, pas d’outil d’analyse ou de mesure d’audience, pas de kit de
+développement tiers qui collecterait des données, pas de localisation, pas d’accès aux contacts ni aux SMS. Cette version
+ne contient aucun achat intégré ni abonnement.</p>
+
+<h2>6. Google Play et le test fermé</h2>
+<p>Google Play, qui distribue l’application, traite ses propres données (téléchargement, mises à jour, rapports de
+plantage si vous les avez autorisés sur votre téléphone) selon les règles de confidentialité de Google. Nous n’en recevons
+que des statistiques agrégées, sans votre identité.</p>
+<p>Si vous participez au <b>test fermé</b>, l’adresse de votre compte Google figure dans la liste des testeurs de la Play
+Console et dans le groupe Google des testeurs, visibles de l’éditeur seul. Elle sert à vous donner accès au test et à vous
+écrire à son sujet, rien d’autre ; elle est retirée de ces listes à la fin du test, ou plus tôt si vous le demandez.
+Vos retours écrits sont lus par l’éditeur pour améliorer l’application.</p>
+
+<h2>7. Pour qui, sur quelle base</h2>
+<p>EquiTribe s’adresse aux adultes de 18 ans et plus ; ne saisissez pas de données inutiles sur un enfant. Le partage de
+votre foyer repose sur l’exécution du service que vous demandez en créant ou rejoignant une tribu. La clé de chaque
+téléphone et les journaux techniques reposent sur notre intérêt légitime à protéger votre foyer contre un appareil qui
+n’en fait pas partie. Le micro et le rappel ne servent que sur votre geste, et s’arrêtent quand vous le décidez. Une
+demande au support est traitée avec l’adresse et le contenu que vous choisissez d’envoyer, le temps de la traiter et de la
+suivre. La participation au test fermé repose sur votre inscription, que vous pouvez retirer à tout moment.</p>
+
+<h2>8. Vos droits</h2>
+<p>Vous pouvez demander l’accès, la rectification, l’effacement, la limitation et la portabilité de vos données, et vous
+opposer aux traitements fondés sur l’intérêt légitime, en écrivant à
+<a class="b-mail" href="../../#contact" data-courriel="390e061b171ef0cbfdf2d4c6c5da92a5b8" data-courriel-texte>contact</a>.
+Pour protéger un autre foyer, nous pourrons vérifier que la tribu concernée est bien la vôtre ; n’envoyez jamais
+spontanément votre code d’invitation ni une pièce d’identité. Vous pouvez aussi saisir la CNIL
+(<a href="https://www.cnil.fr/fr/plaintes">cnil.fr</a>).</p>
+<p class="doux">Ce texte est écrit pour être lu, pas pour se couvrir. S’il vous semble faux sur un point, dites-le-nous :
+c’est qu’il faut corriger l’application, pas le texte.</p>
+
+<h2 lang="en">In English, briefly</h2>
+<p lang="en">EquiTribe works without an account, ads or analytics. Everything you enter stays on your phone unless you share
+your household with another phone (“Tribu”); that sync service is <b>not open yet</b> as of 25 November 2026, and this page
+will be updated before it opens. Once open, household content, a random household id and each device’s key fingerprint are
+stored on our server in France (OVHcloud), are not end-to-end encrypted, and are deleted with the household or after one
+year without sync. The microphone, only if you tap “Listen”, measures a sound level on the phone during a session; nothing
+is recorded, sent or recognised, and no voice characteristic is computed. No in-app purchases in this version. For 18+
+adults. Requests: the contact link above; complaints: your data-protection authority.</p>
+
+<script src="../../js/courriel.js" defer></script>
+</body>
+</html>

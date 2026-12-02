@@ -115,8 +115,12 @@ export function creerFilmCafe({ adresse, annonce = {}, scene, annoncer, sons = {
   }
   // L'ambiance du film : celle du moment si le film y a été tourné (elle est seulement tenue, l'horloge ne la change plus), sinon la
   // première de film.json. L'annonce du gabarit suffit, sans requête ; à défaut, film.json (déjà demandé par charger).
+  // film.json se lit AVANT toute bascule, même quand l'annonce du gabarit suffirait à connaître les ambiances : sans lui (bloqué,
+  // en panne, de jour), il n'y a pas de film, et la scène ne doit pas passer à la nuit puis revenir au jour pour rien (deux fondus
+  // lents, constat du 30/11/2026). Le fichier fait quelques Ko et se télécharge de toute façon, en parallèle de la vidéo.
   async function basculer() {
-    const liste = a.ambiances || (await lireMeta()).ambiances;
+    const m = await lireMeta();
+    const liste = a.ambiances || m.ambiances;
     if (!liste || !ciel?.imposer) return true;
     const ici = scene()?.etatDuCiel?.().ambiance;
     cielImpose = true;

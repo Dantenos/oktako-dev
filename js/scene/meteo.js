@@ -29,8 +29,8 @@ const METEO = {
   brouillard: { nuages: 0.5, bas: 0.6, brouillard: 0.72, couvert: 0.4, ombres: 0, pluie: null, vitre: 0.3 },
   neige: { nuages: 0.85, bas: 0.35, brouillard: 0.2, couvert: 0.45, ombres: 0, pluie: null, vitre: 0.2 },
 };
-// Le premier effet de la liste est le seul que garde le téléphone.
-export function effetsDe(etat, { telephone = false, mouvementReduit = false } = {}) {
+// Le premier effet de la liste est le seul que garde le profil allégé (capacite.js).
+export function effetsDe(etat, { allege = false, mouvementReduit = false } = {}) {
   const nuitee = etat.ambiance === 'nuit' || etat.ambiance === 'crepuscule';
   const l = [];
   if (etat.speciales.feux && nuitee) l.push('feux');
@@ -45,7 +45,7 @@ export function effetsDe(etat, { telephone = false, mouvementReduit = false } = 
   if (etat.lune.visible) l.push('lune');
   let r = [...new Set(l)];
   if (mouvementReduit) r = r.filter((e) => !ANIMES.includes(e));
-  return telephone ? r.slice(0, 1) : r;
+  return allege ? r.slice(0, 1) : r;
 }
 
 // Un point du plan du dehors (u, v ∈ [0, 1]) en coordonnées du monde, avancé de `avance` mètres vers la pièce.
@@ -79,7 +79,7 @@ function chapelet(pos, texDoux, fils, couleurs, taille) {
   return new THREE.Points(g, m);
 }
 
-export function creerCiel({ scene, D, atelier, ville, loin, telephone, texDoux, DEHORS }) {
+export function creerCiel({ scene, D, atelier, ville, loin, allege, texDoux, DEHORS }) {
   const pos = surPlan(loin, D);
   // Les réglages du dehors (fondu des atlas, ciel, brume, météo) sont ceux de la ville : un seul jeu d'uniformes.
   const dehors = { uniforms: ville.uniforms };
@@ -91,7 +91,7 @@ export function creerCiel({ scene, D, atelier, ville, loin, telephone, texDoux, 
   const ajouter = (o, couche = DEHORS) => { o.layers.set(couche); o.visible = false; scene.add(o); return o; };
 
   // --- Neige : flocons lents qui dérivent, derrière la vitre ---
-  const nF = telephone ? 260 : 700, pf = new Float32Array(nF * 3), gf = new Float32Array(nF);
+  const nF = allege ? 260 : 700, pf = new Float32Array(nF * 3), gf = new Float32Array(nF);
   for (let i = 0; i < nF; i++) { pf.set([(Math.random() - 0.5) * 6, Math.random() * 5 - 1, -1.6 - Math.random() * 5], i * 3); gf[i] = Math.random(); }
   const geoF = new THREE.BufferGeometry(); geoF.setAttribute('position', new THREE.BufferAttribute(pf, 3)); geoF.setAttribute('graine', new THREE.BufferAttribute(gf, 1));
   const flocons = ajouter(new THREE.Points(geoF, new THREE.ShaderMaterial({
@@ -206,7 +206,7 @@ export function creerCiel({ scene, D, atelier, ville, loin, telephone, texDoux, 
         gl_FragColor = vec4(uCouleur * bord * long_ * uForce * (0.85 + 0.15 * sin(vUv.y * 9.0 + uTemps * 0.3)), 1.0); }`,
   });
   const lames = [[-0.42, 0.22], [0.05, 0.16], [0.38, 0.2]].map(([x, l]) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(l, 2.2), matSoleil); m.userData.x = x; soleil.add(m); return m; });
-  const nP = telephone ? 40 : 110, pp = new Float32Array(nP * 3);
+  const nP = allege ? 40 : 110, pp = new Float32Array(nP * 3);
   for (let i = 0; i < nP; i++) pp.set([(Math.random() - 0.5) * 0.25, (Math.random() - 0.5) * 2, (Math.random() - 0.5) * 0.12], i * 3);
   const geoP = new THREE.BufferGeometry(); geoP.setAttribute('position', new THREE.BufferAttribute(pp, 3));
   const poussiere = new THREE.Points(geoP, new THREE.PointsMaterial({ map: texDoux, size: 0.004, color: 0xffe2b0, transparent: true, opacity: 0.6, depthWrite: false, blending: THREE.AdditiveBlending }));
@@ -243,7 +243,7 @@ export function creerCiel({ scene, D, atelier, ville, loin, telephone, texDoux, 
 
   function appliquer(e, r = reglages) {
     etat = e; reglages = r;
-    effets = reglages.effets ? effetsDe(e, { telephone, mouvementReduit: r.mouvementReduit }) : [];
+    effets = reglages.effets ? effetsDe(e, { allege, mouvementReduit: r.mouvementReduit }) : [];
     const M = METEO[e.meteo], T = TEINTES[e.ambiance];
     const a = (nom) => effets.includes(nom);
     cible.nuages = a('nuages') || a('pluie') || a('neige') || a('brouillard') || a('soleil') ? M.nuages : 0;

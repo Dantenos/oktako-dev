@@ -5,17 +5,23 @@
 // peut tomber, rien n'en dépend.
 const $ = (s, r = document) => r.querySelector(s);
 const INDEX = new URL('../modele/pieuvre-index.json', import.meta.url);
-// La mémoire de l'essai ne fait pas foi (le serveur compte) : elle évite seulement de montrer un bouton qui sera refusé.
-const CLE_ESSAI = 'mt-pieuvre-ia-essai';
+// La mémoire des essais ne fait pas foi (le serveur compte) : elle évite seulement de montrer un bouton qui sera refusé. Elle ne
+// dit « fini » que quand le serveur a dit qu'il ne reste plus d'essai (essais_restants à 0, ou 429 deja-pose). Avant les trois
+// essais (28/11/2026) la page y écrivait '1' dès la première réponse : cette ancienne valeur ne ferme plus rien, car le serveur,
+// lui, laisse alors deux essais à ce navigateur.
+const CLE_ESSAI = 'mt-pieuvre-ia-essai', FINI = 'fini';
 const DELAI_ETAT = 2000, DELAI_QUESTION = 15000, QUESTION_MAX = 300, REPONSE_MAX = 800;
 const ANCRE = /^[a-z0-9-]+$/;
 // L'écart avec la pieuvre et le bord de l'écran (px).
 const MARGE = 8;
 
-function essaiPris() { try { return localStorage.getItem(CLE_ESSAI) === '1'; } catch { return false; } }
+function essaiPris() { try { return localStorage.getItem(CLE_ESSAI) === FINI; } catch { return false; } }
 // La mesure d'audience (js/mesure.js) écoute cet événement ; sans elle, il ne part nulle part. Rien de la question n'y est mis.
 const signalerQuestion = (voie) => document.dispatchEvent(new CustomEvent('mt:question', { detail: { voie } }));
-function noterEssai() { try { localStorage.setItem(CLE_ESSAI, '1'); } catch { /* le serveur compte de toute façon */ } }
+function noterEssai() { try { localStorage.setItem(CLE_ESSAI, FINI); } catch { /* le serveur compte de toute façon */ } }
+// Le nombre d'essais qu'il reste, tel que le serveur le dit (contrat : docs/PIEUVRE-CONTRAT-IA.md) ; absent ou mal formé, la page
+// n'en sait rien et se comporte comme avant (un essai pris ferme le bouton).
+const restants = (j) => (Number.isInteger(j?.essais_restants) && j.essais_restants >= 0 && j.essais_restants <= 99 ? j.essais_restants : null);
 async function appeler(url, delai, options = {}) {
   const coupe = new AbortController(), t = setTimeout(() => coupe.abort(), delai);
   try { return await fetch(url, { ...options, signal: coupe.signal, credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' }); } finally { clearTimeout(t); }
@@ -104,12 +110,20 @@ export function creerBulle({ annoncer, surLien, vue, approcher, eloigner, rencon
   }
 
   // --- La voie B : présente seulement si le build l'a écrite dans la page. ---
-  // Trois fins pour le bouton : l'essai de CE visiteur est utilisé (« fini »), la pieuvre se repose pour tous (« repos » :
+  // Trois fins pour le bouton : les essais de CE visiteur sont utilisés (« fini »), la pieuvre se repose pour tous (« repos » :
   // fermée, plafonnée, en panne, injoignable), ou rien à dire (réponse sans source montrable : la voie A répond seule).
   function fermerIa(fin) {
     if (blocIa) blocIa.hidden = true;
     if (finIa) finIa.hidden = fin !== 'fini';
     if (reposIa) reposIa.hidden = fin !== 'repos';
+  }
+  // Le bouton dit combien d'essais il reste : « (3 essais) », « (1 essai) ».
+  const libelleIa = boutonIa?.textContent || '';
+  function ouvrirIa(n) {
+    if (blocIa) blocIa.hidden = false;
+    if (finIa) finIa.hidden = true;
+    if (reposIa) reposIa.hidden = true;
+    if (boutonIa && Number.isInteger(n) && n > 0) boutonIa.textContent = libelleIa.replace(/\d+ essais?/, `${n} ${n > 1 ? 'essais' : 'essai'}`);
   }
   async function sonderIa() {
     if (!passerelle || iaSondee) return;
@@ -117,7 +131,7 @@ export function creerBulle({ annoncer, surLien, vue, approcher, eloigner, rencon
     if (essaiPris()) { fermerIa('fini'); return; }
     try {
       const r = await appeler(`${passerelle}/etat`, DELAI_ETAT), j = await r.json();
-      if (r.ok && j.version === 1 && j.ouvert === true) { blocIa.hidden = false; return; }
+      if (r.ok && j.version === 1 && j.ouvert === true) { ouvrirIa(restants(j)); return; }
       if (j?.version === 1 && j.raison === 'deja-pose') { noterEssai(); fermerIa('fini'); return; }
     } catch { /* passerelle injoignable : elle se repose aussi */ }
     fermerIa('repos');
@@ -148,13 +162,20 @@ export function creerBulle({ annoncer, surLien, vue, approcher, eloigner, rencon
     boutonIa.disabled = false;
     const sources = r?.ok && j?.version === 1 ? sourcesValides(j.sources) : [];
     const reponse = typeof j?.reponse === 'string' ? j.reponse.trim().slice(0, REPONSE_MAX) : '';
-    // Le 200 consomme l'essai, avec ou sans réponse montrable : le serveur l'a compté.
-    if (r?.ok && j?.version === 1) noterEssai();
+    // Le 200 consomme un essai, avec ou sans réponse montrable : le serveur l'a compté et dit ce qu'il en reste. Sans ce nombre
+    // (passerelle d'avant les trois essais), l'essai pris ferme le bouton comme avant.
+    const ok200 = r?.ok && j?.version === 1, reste = ok200 ? (restants(j) ?? 0) : 0;
+    if (ok200 && reste === 0) noterEssai();
     const dejaPose = r?.status === 429 && j?.raison === 'deja-pose';
     if (dejaPose) noterEssai();
-    if (reponse && sources.length) { fermerIa('fini'); occupe(false); montrerIa(reponse, sources); champ.value = ''; return undefined; }
+    if (reponse && sources.length) {
+      occupe(false); montrerIa(reponse, sources); champ.value = '';
+      if (reste > 0) ouvrirIa(reste); else fermerIa('fini');
+      return undefined;
+    }
     // 200 sans réponse montrable : l'essai est pris, la voie A répond. Refus du serveur ou panne : la pieuvre se repose.
-    fermerIa(dejaPose ? 'fini' : r?.ok ? null : 'repos');
+    if (ok200 && reste > 0) ouvrirIa(reste);
+    else fermerIa(dejaPose ? 'fini' : r?.ok ? null : 'repos');
     return repondre(question);
   }
 

@@ -65,12 +65,12 @@ export function peindreCadre(cadre, repere, img, l = 512) {
 
 // groupes : les maillages par objet (« cadre:<id> ») ; reperes : centre, axes et taille de chaque feuille, exportés par
 // Blender ; cadres : le contenu, un par id ; base : l'adresse du site. demarrer : redemande une image après un chargement.
-export function creerCadres({ groupes, reperes, cadres, base, demarrer, telephone }) {
+export function creerCadres({ groupes, reperes, cadres, base, demarrer, allege }) {
   const etat = {}, attentes = [];
   for (const cadre of cadres) {
     const r = reperes[cadre.id], g = groupes['cadre:' + cadre.id]; if (!r || !g) continue;
     const c = new THREE.Vector3().fromArray(r.centre), dx = new THREE.Vector3().fromArray(r.droite), dy = new THREE.Vector3().fromArray(r.haut);
-    const taille = telephone ? 256 : 512;
+    const taille = allege ? 256 : 512;
     const tex = new THREE.CanvasTexture(peindreCadre(cadre, r, null, taille)); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
     const u = { tCadre: { value: tex } };
     g.traverse((m) => {

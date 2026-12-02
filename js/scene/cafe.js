@@ -14,10 +14,10 @@ export const GARDES = { vitesse: 0.5, k: 30, amortissement: 0.9, survolTau: 0.1,
 // Largeur du paquet d'ondes : trois ou quatre ronds visibles à la fois, comme après une vraie goutte.
 const SIGMA = 0.32;
 
-export function creerCafe({ renderer, scene, centre, rayon, posLampe, cafe, creme, telephone, masquer }) {
-  const N_ONDES = telephone ? 4 : 8;
+export function creerCafe({ renderer, scene, centre, rayon, posLampe, cafe, creme, allege, masquer }) {
+  const N_ONDES = allege ? 4 : 8;
   // --- Le reflet : la pièce vue d'au-dessus de la tasse, capturée par le navigateur au chargement ---
-  const cube = new THREE.WebGLCubeRenderTarget(telephone ? 64 : 160, { type: THREE.HalfFloatType, generateMipmaps: false, minFilter: THREE.LinearFilter });
+  const cube = new THREE.WebGLCubeRenderTarget(allege ? 64 : 160, { type: THREE.HalfFloatType, generateMipmaps: false, minFilter: THREE.LinearFilter });
   const camCube = new THREE.CubeCamera(0.02, 30, cube);
   // Le reflet est pris 25 cm au-dessus du café, au-dessus des écrans : depuis la tasse elle-même, l'écran posé
   // derrière cacherait la fenêtre. La lampe et la fenêtre y entrent, la ville bleue avec elles.
@@ -29,7 +29,7 @@ export function creerCafe({ renderer, scene, centre, rayon, posLampe, cafe, crem
   // --- La mousse : un canevas peint une fois (masques + instant de versement), révélé par le shader ---
   // Deux toiles : celle qu'on lit, et l'ancienne mise en page qui fond quand le sucre fait réarranger la mousse.
   const toiles = [0, 1].map(() => {
-    const toile = document.createElement('canvas'); toile.width = toile.height = telephone ? 512 : 1024;
+    const toile = document.createElement('canvas'); toile.width = toile.height = allege ? 512 : 1024;
     const tex = new THREE.CanvasTexture(toile);
     tex.colorSpace = THREE.NoColorSpace; tex.generateMipmaps = true; tex.minFilter = THREE.LinearMipmapLinearFilter;
     tex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
@@ -123,7 +123,7 @@ export function creerCafe({ renderer, scene, centre, rayon, posLampe, cafe, crem
         gl_FragColor = vec4(col, 1.);
       }`,
   });
-  const geo = new THREE.CircleGeometry(rayon, telephone ? 48 : 96); geo.rotateX(-Math.PI / 2);
+  const geo = new THREE.CircleGeometry(rayon, allege ? 48 : 96); geo.rotateX(-Math.PI / 2);
   const maillage = new THREE.Mesh(geo, materiau);
   maillage.position.copy(centre); maillage.name = 'cafe-vivant';
   scene.add(maillage);
@@ -247,7 +247,7 @@ export function creerCafe({ renderer, scene, centre, rayon, posLampe, cafe, crem
         if (tete) u.uTete.value.set(tete[0], tete[1], 0.024); else u.uTete.value.z = 0;
       }
       // La pluie vit aussi dans le reflet : la face de la fenêtre est rendue de nouveau, une image sur trois.
-      if (enVue && anime && !telephone && ++imagesCafe % 3 === 0) rendreCube('fenetre');
+      if (enVue && anime && !allege && ++imagesCafe % 3 === 0) rendreCube('fenetre');
     },
     // Rectangles des propositions à l'écran (px), pour y poser exactement les vrais liens.
     rectangles(camera, L, H) {

@@ -22,7 +22,7 @@ export const CHUTE = [-0.41, -0.18];
 // Opacité de l'ombre de contact, sucre posé.
 const OMBRE = 0.62;
 
-export function creerSucre({ scene, centre, rayon, bord, rayonBord, sol, posLampe, env, goutte, telephone }) {
+export function creerSucre({ scene, centre, rayon, bord, rayonBord, sol, posLampe, env, goutte, allege }) {
   const demi = new THREE.Vector3(SUCRE.largeur / 2, SUCRE.hauteur / 2, SUCRE.profondeur / 2);
   // Porté ou reposé, le sucre ne passe jamais la paroi : tant que son pied est sous le bord, son centre reste à cette
   // distance de l'axe de la tasse (bord, plus sa demi-diagonale au sol, plus 1 mm).
@@ -88,7 +88,7 @@ export function creerSucre({ scene, centre, rayon, bord, rayonBord, sol, posLamp
   scene.add(ombre);
 
   // Les éclaboussures : quelques perles du café (même matière que la goutte), lancées doucement et qui retombent.
-  const perles = Array.from({ length: telephone ? 4 : 6 }, () => {
+  const perles = Array.from({ length: allege ? 4 : 6 }, () => {
     const m = new THREE.Mesh(goutte.geometry, goutte.material); m.scale.setScalar(1e-5); m.name = 'sucre-perle'; scene.add(m);
     return { m, v: new THREE.Vector3(), r: 0, vie: 0 };
   });

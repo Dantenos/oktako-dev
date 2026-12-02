@@ -628,7 +628,7 @@ async function demarrerScene() {
     const contenu = window.__MT_CONTENU || await (await fetch('js/scene-contenu.json')).json();
     const { creerScene } = await import('./scene/scene.js');
     scene = await creerScene({
-      conteneur, contenu, ciel: ambiance.etat(),
+      conteneur, contenu, ciel: ambiance.etat(), mouvementReduit: etat.mouvementReduit,
       rappels: {
         survol: (id) => { if (id === 'pieuvre') psst.retirer(); if (id) arreterVague(); $$('.point').forEach((p) => { p.dataset.actif = String(p.dataset.objet === id); }); },
         choix: (id) => { if (id === 'tasse') { retourFocus = points.tasse || null; entrerTasse(); return; } const p = points[id]; if (!p) return; retourFocus = p; if (p.dataset.lien !== undefined) { p.click(); return; } if (p.dataset.action) { ACTIONS[p.dataset.action](); return; } if (etat.vue === 'accueil') etat.vue = 'exploration'; naviguer(p.dataset.destination, { fiche: p.dataset.fiche || null, objet: id }); },
@@ -687,7 +687,7 @@ function monterCompteur() {
     if (m.pause) { el.textContent = plongee.etat().phase === 'dedans' ? 'scène 3D en pause · Rouille au premier plan' : 'scène 3D en pause'; return; }
     const d = m.durees.slice(-60); if (d.length < 5) { el.textContent = 'mesure…'; return; }
     const tri = [...d].sort((a, b) => a - b), mediane = tri[tri.length >> 1], p95 = tri[Math.floor(tri.length * 0.95)];
-    el.textContent = `${(1000 / mediane).toFixed(0)} i/s · médiane ${mediane.toFixed(1)} ms · p95 ${p95.toFixed(1)} ms · ${m.niveau} · DPR ${m.dpr.toFixed(2)}`;
+    el.textContent = `${(1000 / mediane).toFixed(0)} i/s · médiane ${mediane.toFixed(1)} ms · p95 ${p95.toFixed(1)} ms · ${m.profil} (${m.raison}) · ${m.niveau} · DPR ${m.dpr.toFixed(2)}`;
   }, 500);
 }
 function panne(raison) {

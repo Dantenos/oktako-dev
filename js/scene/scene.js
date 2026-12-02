@@ -23,6 +23,7 @@ import { creerFiche } from './fiche.js';
 import { creerPenseBete } from './pensebete.js';
 import { creerConsole } from './console-poche.js';
 import { creerCadres } from './cadres.js';
+import { profilGraphique, reglagesDuProfil } from './capacite.js';
 import { creerObjectifs } from './objectifs.js';
 
 // La carte « Toutes mes compétences » est cuite à plat devant la tasse comme un objet à part (lot ciel-vivant) :
@@ -97,31 +98,37 @@ const borner = (r) => {
 };
 
 // ciel : l'état initial du ciel (js/ciel.js) ; seul le jeu de textures de son ambiance se télécharge ici.
-export async function creerScene({ conteneur, contenu, rappels, ciel: cielInitial }) {
+export async function creerScene({ conteneur, contenu, rappels, ciel: cielInitial, mouvementReduit: reduitAuChargement = false }) {
   // Un tableau muni d'un lien se vise comme un objet ; la tasse aussi, mais on plonge dedans au lieu d'ouvrir une rubrique.
   const INTERACTIFS = [...OBJETS, ...(contenu.cadres || []).filter((c) => c.lien).map((c) => 'cadre:' + c.id)];
   const CLIQUABLES = [...INTERACTIFS, 'tasse'];
   // Ceux vers qui la caméra va vraiment : un tableau ouvre son lien, le tiroir des objectifs et la console ont leur plongée.
   const CADRABLES = [...INTERACTIFS.filter((id) => !/^tiroir:objectifs|^cadre:|^console$/.test(id)), 'caisson'];
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', alpha: false });
+  // Tactile : l'ERGONOMIE du téléphone (pieuvre agrandie, trajets plus courts). La qualité, elle, suit le profil ci-dessous.
   const telephone = Math.min(innerWidth, innerHeight) < 600 || matchMedia('(pointer: coarse)').matches;
-  // Résolution adaptative : moins de pixels sur téléphone, où la densité d'écran coûte cher.
-  const dprMax = telephone ? 1.5 : 2;
+  const parametres = new URLSearchParams(location.search);
+  const gl = renderer.getContext(), debug = gl.getExtension('WEBGL_debug_renderer_info');
+  const logiciel = !!debug && /swiftshader|llvmpipe|software/i.test(gl.getParameter(debug.UNMASKED_RENDERER_WEBGL));
+  // Le profil graphique se décide sur la capacité de l'appareil, avant toute texture (capacite.js, docs/MOBILE-HD.md).
+  const capacite = { webgl2: renderer.capabilities.isWebGL2, maxTexture: renderer.capabilities.maxTextureSize,
+    memoire: Number.isFinite(navigator.deviceMemory) ? navigator.deviceMemory : null, saveData: navigator.connection?.saveData === true,
+    logiciel, tactile: telephone, mouvementReduit: !!reduitAuChargement, demande: parametres.get('profil') };
+  const { profil, raison: raisonProfil } = profilGraphique(capacite);
+  const { allege, dprMax, dprBasse } = reglagesDuProfil(profil);
+  conteneur.dataset.profil = profil;
   // Trois niveaux de qualité. On démarre au plus haut et on descend si les images sont trop lentes
   // (jamais l'inverse : remonter ferait osciller la qualité sous les yeux du visiteur).
   // ?qualite=haute|moyenne|basse fige le niveau (utile pour comparer, ou sur une machine capricieuse).
   const NIVEAUX = {
     haute: { dpr: dprMax, bloom: true, flou: true },
     moyenne: { dpr: Math.min(1.25, dprMax), bloom: true, flou: false },
-    basse: { dpr: telephone ? 0.75 : 0.85, bloom: false, flou: false },
+    basse: { dpr: dprBasse, bloom: false, flou: false },
   };
   const ORDRE = ['haute', 'moyenne', 'basse'];
-  const parametres = new URLSearchParams(location.search);
   const demande = parametres.get('qualite');
   const qualiteFixe = ORDRE.includes(demande) ? demande : null;
-  const gl = renderer.getContext(), debug = gl.getExtension('WEBGL_debug_renderer_info');
-  const logiciel = debug && /swiftshader|llvmpipe|software/i.test(gl.getParameter(debug.UNMASKED_RENDERER_WEBGL));
-  let niveau = qualiteFixe || (logiciel || telephone ? 'basse' : 'haute');
+  let niveau = qualiteFixe || (logiciel || allege ? 'basse' : 'haute');
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, NIVEAUX[niveau].dpr));
   // Les textures cuites portent déjà la courbe filmique de Blender (AgX) : aucun tone mapping ici, sinon on la
   // jouerait deux fois.
@@ -132,8 +139,8 @@ export async function creerScene({ conteneur, contenu, rappels, ciel: cielInitia
   canvas.setAttribute('aria-label', "L'atelier MajorTakito, la nuit, après la pluie");
   conteneur.appendChild(canvas);
 
-  // Le téléphone (et ?textures=legeres) reçoit les textures à demi-résolution : quatre fois moins d'octets.
-  const leger = telephone || parametres.get('textures') === 'legeres';
+  // Le profil allégé (et ?textures=legeres) reçoit les textures à demi-résolution : quatre fois moins d'octets.
+  const leger = allege || parametres.get('textures') === 'legeres';
   const baseModele = new URL('modele/', document.baseURI).href;
   const atelier = await chargerAtelier(baseModele, { leger, ambiance: cielInitial?.ambiance || 'nuit' });
   const D = atelier.desc;
@@ -163,7 +170,7 @@ export async function creerScene({ conteneur, contenu, rappels, ciel: cielInitia
   scene.updateMatrixWorld(true);
   const boiteDe = (o) => new THREE.Box3().setFromObject(o);
   // Les tableaux : une image du contenu, multipliée par la lumière cuite de leur feuille (cadres.js).
-  const cadres = creerCadres({ groupes, reperes: D.cadres || {}, cadres: contenu.cadres || [], base: document.baseURI, demarrer: () => demarrer(), telephone });
+  const cadres = creerCadres({ groupes, reperes: D.cadres || {}, cadres: contenu.cadres || [], base: document.baseURI, demarrer: () => demarrer(), allege });
   // Les deux feuilles du tiroir surprise sont des tableaux qui glissent : elles suivent le tiroir, et un clic sur elles est un clic sur lui.
   for (const k of ['cadre:surprise-0', 'cadre:surprise-1']) if (groupes[k]) { groupes[k].traverse((m) => { m.userData.objet = 'tiroir:surprise'; }); groupes['tiroir:surprise'].add(groupes[k]); }
   // La fiche « Mon parcours » : posée sur l'établi cuit, éclairée par la cuisson (fiche.js). Elle rejoint les objets
@@ -302,7 +309,7 @@ export async function creerScene({ conteneur, contenu, rappels, ciel: cielInitia
   const texDoux = T.pointDoux();
   const ville = creerVille({ ville: atelier.ville, atlas: atelier.dehors, texDoux, couche: DEHORS });
   scene.add(ville.groupe);
-  const pluie = pluieDehors(telephone ? 500 : 1100); pluie.layers.set(DEHORS);
+  const pluie = pluieDehors(allege ? 500 : 1100); pluie.layers.set(DEHORS);
   pluie.material.uniforms.uCouleur.value = couleur('--mt-scene-ville').multiplyScalar(0.3); scene.add(pluie);
   const cibleDehors = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, colorSpace: THREE.LinearSRGBColorSpace });
   const vitreMat = materiauVitre(cibleDehors);
@@ -328,13 +335,13 @@ export async function creerScene({ conteneur, contenu, rappels, ciel: cielInitia
   const lueurEcran = lueurDevant(dalleEcran, couleur('--mt-scene-ambre'), 0.5, 0.08);
   const lueurTerminal = lueurDevant(dalleTerminal, couleur('--mt-scene-ambre'), 0.32, 0.05);
   // Poussière dans le faisceau de la lampe.
-  const nP = telephone ? 50 : 120, pp = new Float32Array(nP * 3);
+  const nP = allege ? 50 : 120, pp = new Float32Array(nP * 3);
   for (let i = 0; i < nP; i++) pp.set([(Math.random() - 0.5) * 0.36, -Math.random() * 0.34, (Math.random() - 0.5) * 0.3], i * 3);
   const poussiereGeo = new THREE.BufferGeometry(); poussiereGeo.setAttribute('position', new THREE.BufferAttribute(pp, 3));
   const poussiere = new THREE.Points(poussiereGeo, new THREE.PointsMaterial({ map: texDoux, size: 0.005, color: lampeCouleur, transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending }));
   poussiere.position.copy(posLampe); scene.add(poussiere);
   // Le ciel vivant : ville de l'ambiance, météo, dates (meteo.js). Il prend la place de la matière simple du dehors.
-  const ciel = creerCiel({ scene, D, atelier, ville, loin, telephone, texDoux, DEHORS });
+  const ciel = creerCiel({ scene, D, atelier, ville, loin, allege, texDoux, DEHORS });
   // La pièce répond au ciel : lampe allumée ou non, écran plus lumineux la nuit, vapeur plus visible en hiver.
   const piece = { lampe: 1, ecran: 1, vapeur: 1, cible: { lampe: 1, ecran: 1, vapeur: 1 } };
   let etatCiel = null, eclairCourant = 0, demandeCiel = 0;
@@ -349,7 +356,7 @@ export async function creerScene({ conteneur, contenu, rappels, ciel: cielInitia
   // elle, sans sa vapeur ni la vitre (qui lit un rendu à l'échelle de l'écran).
   let sucre = null, vitrines = {}, pieuvre = null;
   // La console lit ce cube : la masquer pendant sa capture évite de lire la texture en train d’être écrite.
-  const cafe = creerCafe({ renderer, scene, centre: posCafe, rayon: CAFE.rayon, posLampe, telephone,
+  const cafe = creerCafe({ renderer, scene, centre: posCafe, rayon: CAFE.rayon, posLampe, allege,
     cafe: couleur('--mt-scene-ecran').multiplyScalar(0.35), creme: couleur('--mt-scene-papier'),
     masquer: () => [groupes.tasse, groupes.console, vitre, ...vapeurs, ...(sucre ? sucre.masques : []), ...Object.values(vitrines).flatMap((v) => v.verres)] });
   consolePoche.reflets(cafe.env);
@@ -372,7 +379,7 @@ export async function creerScene({ conteneur, contenu, rappels, ciel: cielInitia
     const cote = r.intersectObject(groupes.tasse, true)[0];
     return { y, uv: centre.uv, materiau: centre.object.material, email: { haut: haut.uv, cote: cote.uv, materiau: haut.object.material } };
   })();
-  sucre = creerSucre({ scene, centre: posCafe, rayon: CAFE.rayon, bord: D.tasse[1] + CAFE.bord, rayonBord: CAFE.rayonBord, sol: solSucre, posLampe, env: cafe.env, goutte: cafe.goutte, telephone });
+  sucre = creerSucre({ scene, centre: posCafe, rayon: CAFE.rayon, bord: D.tasse[1] + CAFE.bord, rayonBord: CAFE.rayonBord, sol: solSucre, posLampe, env: cafe.env, goutte: cafe.goutte, allege });
   // Au bureau, le sucre fait partie de la tasse : le viser, c'est viser la tasse.
   sucre.maillage.userData.objet = 'tasse';
 
@@ -1250,11 +1257,11 @@ export async function creerScene({ conteneur, contenu, rappels, ciel: cielInitia
     if (enTiroir) mise = camera.position.distanceTo(tiroir.poseur ? tiroir.arrivee.cible : centreTiroir());
     else if (enTasse) {
       mise = camera.position.distanceTo(posCafe);
-      ouverture = (niveau !== 'basse' && !telephone) ? .0012 + .0024 * Math.sin(Math.PI * tasse.t) : 0;
+      ouverture = (niveau !== 'basse' && !allege) ? .0012 + .0024 * Math.sin(Math.PI * tasse.t) : 0;
     } else if (enPlongee) {
       mise = camera.position.distanceTo(plongee.arrivee.cible);
-      ouverture = (niveau !== 'basse' && !telephone) ? .0012 + .0055 * THREE.MathUtils.smoothstep(plongee.t, .12, .9) : 0;
-    } else if (NIVEAUX[niveau].flou && !telephone) {
+      ouverture = (niveau !== 'basse' && !allege) ? .0012 + .0055 * THREE.MathUtils.smoothstep(plongee.t, .12, .9) : 0;
+    } else if (NIVEAUX[niveau].flou && !allege) {
       ouverture = .0016;
       if (focus) mise = camera.position.distanceTo(pose.actuelle.cible);
       else {
@@ -1719,7 +1726,9 @@ export async function creerScene({ conteneur, contenu, rappels, ciel: cielInitia
     // Une image, même en pause : après un redimensionnement, le terminal se recadre sous le bureau Rouille.
     rafraichir() { if (perdu) return; const p = enPause; enPause = false; if (boucle) { cancelAnimationFrame(boucle); boucle = null; } image(); enPause = p; if (p && boucle) { cancelAnimationFrame(boucle); boucle = null; } },
     // Compteur ?ips : durées réelles entre images rendues, gardées seulement en mémoire de la page.
-    mesureIps() { return { durees: [...dernieresDurees], niveau, dpr: renderer.getPixelRatio(), pause: enPause }; },
+    mesureIps() { return { durees: [...dernieresDurees], niveau, profil, raison: raisonProfil, dpr: renderer.getPixelRatio(), pause: enPause }; },
+    // Le profil graphique retenu au chargement, sa raison et ce que l'appareil a dit de lui (capacite.js).
+    profil() { return { profil, raison: raisonProfil, capacite: { ...capacite } }; },
     etatRegard() { return { lacet: regard.lacet, tangage: regard.tangage, x: regard.x, y: regard.y, positionFixe: !focus && !occupe(), limites: { ...REGARD }, retour: RETOUR, retourDuree: RETOUR_DUREE, retourU: regard.retour ? regard.retour.u : null, retourDepart: regard.retour ? [regard.retour.x, regard.retour.y] : null }; },
     recentrer,
     // Pour les essais : le long des bornes du regard (coins, haut de l'ellipse, centre), la part de l'image occupée par le bureau.

@@ -35,7 +35,9 @@ export function creerPlongee({ scene, mouvementReduit, auRetour, annoncer }) {
       return;
     }
     const c=cadre.contentDocument?.querySelector('[data-ecran] canvas');
-    if(!vivant && c?.width===800 && c?.height===600) {
+    // Le bureau 800×600 ne dure qu'un instant avant que DOONT prenne l'écran en 320×200 ou 640×400 (tests/atelier-limites.mjs :
+    // sondé toutes les 100 ms, il pouvait passer entre deux lectures). Le noyau prêt garantit un écran peint : quelle que soit sa taille, il est vivant.
+    if(!vivant && c?.width>0 && c?.height>0 && ((c.width===800 && c.height===600) || noyau?.etat==='pret')) {
       source=c; vivant=true; scene()?.textureTerminal(c);
     }
     // Avant son écran graphique, le tube montre ce que le noyau écrit vraiment sur son port série.
@@ -107,9 +109,15 @@ export function creerPlongee({ scene, mouvementReduit, auRetour, annoncer }) {
     }).catch(()=>{if(jeton===annule)echouer('Impossible de charger la page Rouille. Vérifiez la connexion puis revenez au bureau.');});
     delai=setTimeout(()=>{
       // Le délai juge le noyau, pas la carte graphique : un Rouille prêt attend la fin d'un travelling lent.
-      if(jeton!==annule||phase==='dedans'||cadre?.contentWindow?.__noyau?.etat==='pret')return;
+      // Un noyau prêt dont l'écran n'est jamais reconnu bloquerait sans fin devant « Rouille démarre… » : la garde le juge aussi.
+      // Prêt ET reconnu : seule la fin d'un travelling lent reste à attendre.
+      const noyau=cadre?.contentWindow?.__noyau;
+      if(jeton!==annule||phase==='dedans'||(noyau?.etat==='pret'&&vivant))return;
       ++annule;
-      echouer('Rouille ne répond pas après 45 secondes. Revenez au bureau pour réessayer.');
+      const c=cadre?.contentDocument?.querySelector('[data-ecran] canvas');
+      echouer(noyau?.etat==='pret'
+        ?`Rouille est prêt mais son écran n’a pas été reconnu (taille ${c?c.width+'×'+c.height:'absente'}). Revenez au bureau pour réessayer.`
+        :'Rouille ne répond pas après 45 secondes. Revenez au bureau pour réessayer.');
       api()?.arreter();requete?.abort();
     },45000);
     voyage=!repliDirect()&&!!scene();
