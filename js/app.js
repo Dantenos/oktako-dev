@@ -58,7 +58,7 @@ const panneau = $('#panneau'), corps = $('#panneau-corps'), titreObjet = $('#pan
 // Une fois entré, le panneau ne rejoue pas son animation quand la mise en page bascule (rotation du téléphone :
 // feuille du bas ↔ feuille latérale changent le nom d'animation, ce qui la relancerait).
 panneau.addEventListener('animationend', (e) => { if (e.target === panneau) panneau.classList.add('panneau--pose'); });
-const annonce = (t) => { $('#annonce').textContent = t; };
+const annonce = (t) => { $('#annonce').textContent = window.__MT_TRADUIRE ? window.__MT_TRADUIRE(t) : t; };
 // La bulle de la mini-pieuvre : un lien de réponse ouvre sa rubrique, et le retour du panneau rend le focus à ce qui l'avait ouverte.
 const bulle = creerBulle({ annoncer: annonce, surLien: (declencheur) => { if (declencheur?.isConnected) retourFocus = declencheur; }, vue: () => scene?.vueCourante?.(),
   // Vers elle depuis l'accueil et l'atelier ; depuis une rubrique, la question s'ouvre sans quitter la lecture.
@@ -727,7 +727,7 @@ demarrerScene();
 // Pourquoi un avis plutôt qu'un rechargement automatique : l'utilisateur peut être en train d'écrire une note.
 // En file:// (double-clic), ni manifeste ni service worker : le navigateur les refuse, le site marche sans.
 if (/^https?:$/.test(location.protocol)) {
-  const m = document.createElement('link'); m.rel = 'manifest'; m.href = 'manifest.webmanifest'; document.head.append(m);
+  const m = document.createElement('link'); m.rel = 'manifest'; m.href = new URL(document.documentElement.lang === 'en' ? '../en/manifest.webmanifest' : '../manifest.webmanifest', import.meta.url).href; document.head.append(m);
 }
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   const avis = $('#maj');
@@ -757,7 +757,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     if (!dejaControlee) { dejaControlee = true; return; }
     if (!occupee() && rechargementPermis()) recharger(); else avis.hidden = false;
   });
-  navigator.serviceWorker.register('sw.js', { scope: './' }).then((reg) => {
+  navigator.serviceWorker.register(new URL(document.documentElement.lang === 'en' ? '../en/sw.js' : '../sw.js', import.meta.url), { scope: new URL(document.documentElement.lang === 'en' ? '../en/' : '../', import.meta.url).pathname }).then((reg) => {
     // Un onglet resté ouvert regarde aussi s'il y a du neuf quand on y revient.
     document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => { /* hors ligne : on réessaiera */ }); });
     window.__pwa = { reg };

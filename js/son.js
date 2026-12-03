@@ -28,7 +28,7 @@ export function creerSon({ observerRadio = () => {} } = {}) {
     maitre = ctx.createGain(); maitre.gain.value = 0; maitre.connect(ctx.destination);
     // Les sons du pack sont des enregistrements déjà mixés : ils passent à côté du maître de l'ambiance (0,22), à leur propre niveau.
     sortiePack = ctx.createGain(); sortiePack.gain.value = 0.8; sortiePack.connect(ctx.destination);
-    pack = creerPack({ racine: 'sons/', contexte: () => ctx, sortie: () => sortiePack });
+    pack = creerPack({ racine: new URL('../sons/', import.meta.url).href, contexte: () => ctx, sortie: () => sortiePack });
     pack.observerRadio(observerRadio);
     // Nappe de pluie : bruit rose en boucle, passe-bas + légère respiration de volume.
     const nappe = ctx.createBufferSource(); nappe.buffer = bruit(4); nappe.loop = true;

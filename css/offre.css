@@ -54,3 +54,5 @@
 .fondateur__conditions, .fondateur__loyaute { font: var(--tako-texte-sm)/1.55 var(--mt-police-ui); color: var(--mt-texte-doux); }
 .formule__normal { display: block; margin-bottom: 2px; font: var(--tako-texte-sm)/1.4 var(--mt-police-ui); color: var(--mt-texte-doux); }
 .formule__normal s { text-decoration-thickness: 2px; }
+/* La courte étiquette anglaise garde un contraste AA sur le vermillon de la marque. */
+html:lang(en) .formule__badge { color: #18130f; }

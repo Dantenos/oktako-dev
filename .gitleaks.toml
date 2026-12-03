@@ -23,6 +23,16 @@ condition = "AND"
 regexTarget = "match"
 regexes = ['''": "[0-9a-f]{64}"$''']
 
+# Les quatre sons de découverte d'un passage secret sont épinglés par SHA-256 dans la qualification.
+# On ne dispense ni une autre valeur ni un autre fichier : le build vérifie aussi ces empreintes.
+[[allowlists]]
+description = "qualification DOONT : SHA-256 des quatre fichiers de sons de secret, sans identifiant"
+targetRules = ["generic-api-key"]
+paths = ['''(^|/)docs/tests/noyau-qualification\.json$''']
+condition = "AND"
+regexTarget = "match"
+regexes = ['''(?:passage-secret|secret-trouve)\.(?:m4a|ogg)": "[0-9a-f]{64}"$''']
+
 # site/affiche/affiche.json garde l'empreinte SHA-256 de chaque fichier de la pièce ; l'atlas du tiroir secret s'appelle
 # cuit-secret.webp, et le mot « secret » devant une empreinte suffit à déclencher generic-api-key. Même règle étroite.
 [[allowlists]]

@@ -1,6 +1,6 @@
 // Chargé après la pièce : aucune source vidéo n'existe avant son autorisation.
 export function creerPresentation({ document: doc = document, afficher, sons = {}, annoncer = () => {} }) {
-  const fichier = nom => new URL(`presentation/${nom}`, doc.baseURI).href;
+  const fichier = nom => new URL(`${doc.documentElement?.lang === 'en' ? '../' : ''}presentation/${nom}`, doc.baseURI).href;
   let etat = { prete: false, visible: false }, affiche = null, boucle = null, dialogue = null;
   let complet = null, origine = null, essayee = false, imagePrete = false, detruit = false;
   let derniereImage;
@@ -52,7 +52,7 @@ export function creerPresentation({ document: doc = document, afficher, sons = {
       const croix = doc.createElement('button'); croix.type = 'button'; croix.className = 'presentation-video__fermer'; croix.textContent = 'Fermer';
       croix.setAttribute('aria-label', 'Fermer la vidéo'); croix.addEventListener('click', fermer);
       complet = doc.createElement('video'); complet.controls = true; complet.playsInline = true; complet.preload = 'none'; complet.muted = false;
-      complet.setAttribute('aria-label', 'Présentation de MajorTakito, voix anglaise, sous-titres français');
+      complet.setAttribute('aria-label', doc.documentElement?.lang === 'en' ? 'MajorTakito introduction, English narration and subtitles' : 'Présentation de MajorTakito, voix anglaise, sous-titres français');
       complet.addEventListener('error', () => annoncer('La vidéo n’a pas pu être chargée. Vous pouvez fermer cette fenêtre et réessayer.'));
       dialogue.append(titre, complet, croix); doc.body.append(dialogue);
       // Le dialogue natif rend le reste de la page inerte, y compris au clavier et au lecteur d'écran.
@@ -73,7 +73,7 @@ export function creerPresentation({ document: doc = document, afficher, sons = {
     }
     complet.poster = fichier('affiche-video-16x9.webp');
     for (const [langue, nom] of [['fr', 'Français'], ['en', 'English']]) {
-      const piste = doc.createElement('track'); piste.kind = 'subtitles'; piste.srclang = langue; piste.label = nom; piste.default = langue === 'fr';
+      const piste = doc.createElement('track'); piste.kind = 'subtitles'; piste.srclang = langue; piste.label = nom; piste.default = langue === (doc.documentElement?.lang === 'en' ? 'en' : 'fr');
       piste.src = fichier(`majortakito-v6.5.${langue}.vtt`); complet.append(piste);
     }
     complet.src = fichier('majortakito-v6.5-web.mp4');

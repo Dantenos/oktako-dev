@@ -32,31 +32,33 @@ export function racine(m) {
   return m;
 }
 // C et C++ sont des langages : « c » ne tombe pas avec les élisions, qui ont déjà perdu leur apostrophe ici.
-export function tokens(texte) {
+const VIDES_EN = new Set('a an are as at be been but by can could do does for from had has have he her here him his how i if in into is it its me my not of on or our she should so some than that the their them there these they this to up us was we were what when where which who why will with would you your'.split(' '));
+export function tokens(texte, langue = 'fr') {
   const propre = normaliser(texte).replace(/\b(?:[cdjlmnst]|qu)'/g, ' ');
-  return (propre.match(/[a-z0-9]+(?:\+\+|#)?/g) || []).filter((m) => m === 'c' || !VIDES.has(m)).filter((m) => m.length > 1 || m === 'c').map(racine);
+  return (propre.match(/[a-z0-9]+(?:\+\+|#)?/g) || []).filter((m) => m === 'c' || !(langue === 'en' ? VIDES_EN : VIDES).has(m)).filter((m) => m.length > 1 || m === 'c').map(racine);
 }
 
 // { passages, termes: { racine: [passage, occurrences, passage, occurrences…] }, longueurs, moyenne, synonymes, ton }.
-export function construireIndex(passages, { synonymes = {}, ton = {}, profils = {} } = {}) {
+export function construireIndex(passages, { synonymes = {}, ton = {}, profils = {}, langue = 'fr' } = {}) {
   const termes = {}, longueurs = [];
+  const motsDe = texte => tokens(texte, langue);
   passages.forEach((p, i) => {
     // Le titre compte double : une fiche qui porte le mot en titre parle de lui, plus qu'une ligne qui le cite. La rubrique
     // compte autant : « parcours » doit trouver les lignes de la frise, qui ne redisent pas ce mot, avant une ligne qui le cite.
-    const mots = [...tokens(p.t), ...tokens(p.t), ...tokens(p.l || ''), ...tokens(p.l || ''), ...tokens(p.x)], compte = new Map();
+    const mots = [...motsDe(p.t), ...motsDe(p.t), ...motsDe(p.l || ''), ...motsDe(p.l || ''), ...motsDe(p.x)], compte = new Map();
     for (const m of mots) compte.set(m, (compte.get(m) || 0) + 1);
     longueurs.push(mots.length);
     for (const [m, n] of compte) (termes[m] ||= []).push(i, n);
   });
   const syn = {};
-  for (const [mot, formes] of Object.entries(synonymes)) for (const cle of tokens(mot)) syn[cle] = [...new Set([...(syn[cle] || []), ...formes.flatMap(tokens)])];
+  for (const [mot, formes] of Object.entries(synonymes)) for (const cle of motsDe(mot)) syn[cle] = [...new Set([...(syn[cle] || []), ...formes.flatMap(motsDe)])];
   const moyenne = longueurs.reduce((s, n) => s + n, 0) / (longueurs.length || 1);
-  return { version: VERSION_INDEX, passages, termes, longueurs, moyenne: +moyenne.toFixed(3), synonymes: syn, ton, profils };
+  return { version: VERSION_INDEX, ...(langue === 'en' ? { langue } : {}), passages, termes, longueurs, moyenne: +moyenne.toFixed(3), synonymes: syn, ton, profils };
 }
 
 // profil : un id de ix.profils, ou rien. Rend { passages, raison } : raison vaut 'vide' (rien à chercher dans la question), 'rien' (le site ne le dit pas), ou null.
 export function chercher(ix, question, { profil } = {}) {
-  const mots = [...new Set(tokens(String(question).slice(0, LONGUEUR_QUESTION)))];
+  const mots = [...new Set(tokens(String(question).slice(0, LONGUEUR_QUESTION), ix.langue))];
   if (!mots.length) return { passages: [], raison: 'vide' };
   const N = ix.passages.length, idf = (df) => Math.log(1 + (N - df + 0.5) / (df + 0.5)), inconnu = idf(0);
   const scores = new Float64Array(N);

@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en" class="sans-js" data-version="5566753ab973">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>Édouard Lantenois — Developer in Lille · MajorTakito</title>
+<meta name="description" content="Developer based in Lille, trained at 42 Paris. Websites, custom tools and automations for independent professionals and small businesses. Available for an internship now, then a work-study placement from January 2027, under a fixed-term or permanent apprenticeship or professional training contract following 42&#39;s schedule.">
+<link rel="canonical" href="https://dev.oktako.fr/en/">
+<meta property="og:title" content="Édouard Lantenois — Developer in Lille · MajorTakito">
+<meta property="og:description" content="Developer based in Lille, trained at 42 Paris. Websites, custom tools and automations for independent professionals and small businesses. Available for an internship now, then a work-study placement from January 2027, under a fixed-term or permanent apprenticeship or professional training contract following 42&#39;s schedule.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dev.oktako.fr/en/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="MajorTakito">
+<meta property="og:image" content="https://dev.oktako.fr/affiche/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="L’atelier MajorTakito la nuit : un établi de bois sous une lampe, un écran rétro qui affiche « Édouard Lantenois — MajorTakito », des classeurs, un petit terminal Rouille et un appareil photo, devant une fenêtre mouillée qui donne sur la ville.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1a2f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-pwxGLHz2ww9Fb1OMpo72qpIrr+gd9A5qJ4erId6yMj8=' 'sha256-sCXOXQOkmeBvdrzGFRJD+nj/8GJ66WD1L3AmHOGMKeA='; frame-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://ia.oktako.fr; worker-src 'self'; manifest-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="/icones/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="/icones/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/charte.css">
+<link rel="stylesheet" href="/css/theme.css">
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/amorce.js"></script>
+<script src="/en/js/scene-contenu.js" defer></script>
+<script src="/js/courriel.js" defer></script>
+<script type="importmap">{"imports":{"three":"/vendor/three/three.module.min.js","three/addons/":"/vendor/three/addons/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://dev.oktako.fr/#personne","name":"Édouard Lantenois","jobTitle":"Developer","url":"https://dev.oktako.fr/","image":"https://dev.oktako.fr/affiche/og.jpg","address":{"@type":"PostalAddress","addressLocality":"Lille","addressCountry":"FR"},"alumniOf":{"@type":"EducationalOrganization","name":"42 Paris"},"knowsLanguage":["fr","en","es"],"sameAs":["https://github.com/Dantenos","https://www.linkedin.com/in/edouard-lantenois"]},{"@type":"ProfessionalService","name":"MajorTakito","url":"https://dev.oktako.fr/","description":"I build websites, custom tools and AI automations for independent professionals and small businesses.","founder":{"@id":"https://dev.oktako.fr/#personne"},"address":{"@type":"PostalAddress","addressLocality":"Lille","addressCountry":"FR"}}]}</script>
+<script type="module" src="/js/app.js"></script>
+<link rel="alternate" hreflang="fr" href="https://dev.oktako.fr/"><link rel="alternate" hreflang="en" href="https://dev.oktako.fr/en/"><script src="/en/langue.js"></script></head>
+<body>
+<a class="evitement" href="#presentation">Skip to the presentation</a>
+<header class="barre">
+  <a class="barre__marque" href="#accueil"><span class="barre__logo" aria-hidden="true"></span><span><strong>MajorTakito</strong><span class="barre__nom"> · Édouard Lantenois</span></span></a>
+  <nav class="barre__nav" aria-label="Sections"><ul><li><a href="#qui-suis-je" data-destination="qui-suis-je">About me</a></li><li><a href="#creations" data-destination="creations">Projects</a></li><li><a href="#services" data-destination="services">Services</a></li><li><a href="#carnet" data-destination="carnet">Journal</a></li><li><a href="#jouer" data-destination="jouer">Rouille</a></li><li><a href="#contact" data-destination="contact">Contact</a></li></ul></nav>
+  <a class="barre__ecrire" href="#contact" data-courriel="390e061b171ef0cbfdf2d4c6c5da92a5b8" data-courriel-nom="Write to ">Write</a>
+  <div class="barre__reglages" role="group" aria-label="Scene settings">
+    <button type="button" class="reglage" data-reglage="mouvement" aria-pressed="true">Animations</button>
+    <button type="button" class="reglage" data-reglage="effets" aria-pressed="true" title="Turn rain, grain and steam effects off here. Choose the weather in the sky controls.">Effects</button>
+    <button type="button" class="reglage" data-reglage="son" aria-pressed="false" title="Ambient sound, off by default. On the first click, an HD pack of 344 KB downloads (drawer, radio, key and lens effects); workshop music then loads one track at a time (4.1 MB in total, through the radio)">Sound</button>
+    <button type="button" class="reglage" id="pieuvre-question" title="Ask me a question" aria-label="Ask me a question" data-pieuvre-question aria-haspopup="dialog" hidden>?</button>
+  </div>
+<a class="tako-bouton langue" href="/" lang="fr" hreflang="fr" aria-label="FR — Version française">FR</a></header>
+
+<section id="accueil" class="piece" aria-label="The MajorTakito workshop">
+  <div class="piece__repli" aria-hidden="true"><div class="repli__fenetre"></div><div class="repli__lampe"></div><div class="repli__bureau"></div></div>
+  <div class="piece__scene" id="scene"></div>
+  <p class="piece__alt" id="scene-description">Interactive illustration: a wooden desk at night in Lille, in front of a rain-streaked window. On the left are my work, the Rouille terminal, folders and notebook. In the middle, a retro screen plays my introduction video beside cards showing my background and skills. On the right, a coffee cup offers a break and a letter opens Contact. Behind them are drawers, camera lenses, a camera, a radio and books, with pictures on the walls. Under the desk are two drawers, one with more lenses and one with a lock. The screen opens the video with sound; the other objects open sections of the site. All sections are also available in the menu and the written presentation.</p>
+  <div class="points" id="points" role="group" aria-label="Desk objects"><button type="button" class="point" data-objet="ecran" data-action="presentation" aria-haspopup="dialog" aria-label="Watch my introduction video — The screen"><span class="point__rond" aria-hidden="true"></span><span class="point__etiquette" aria-hidden="true"><strong>Watch my introduction video</strong><span>The screen</span></span></button><button type="button" class="point" data-objet="dossiers" data-destination="creations" aria-label="My projects — The folders"><span class="point__rond" aria-hidden="true"></span><span class="point__etiquette" aria-hidden="true"><strong>My projects</strong><span>The folders</span></span></button><button type="button" class="point" data-objet="carnet" data-destination="carnet" aria-label="Workshop journal — The notebook"><span class="point__rond" aria-hidden="true"></span><span class="point__etiquette" aria-hidden="true"><strong>Workshop journal</strong><span>The notebook</span></span></button><button type="button" class="point" data-objet="terminal" data-destination="jouer" aria-label="Rouille, my kernel — The little Rouille terminal"><span class="point__rond" aria-hidden="true"></span><span class="point__etiquette" aria-hidden="true"><strong>Rouille, my kernel</strong><span>The little Rouille terminal</span></span></button><button type="button" class="point" data-objet="lettre" data-destination="contact" aria-label="Contact — The letter"><span class="point__rond" aria-hidden="true"></span><span class="point__etiquette" aria-hidden="true"><strong>Contact</strong><span>The letter</span></span></button><button type="button" class="point" data-objet="appareil" data-destination="creations" data-fiche="cle-et-cadre" aria-label="Creating images — The camera"><span class="point__rond" aria-hidden="true"></span><span class="point__etiquette" aria-hidden="true"><strong>Creating images</strong><span>The camera</span></span></button><button type="button" class="point" data-objet="competences" data-destination="competences" aria-label="All my skills — The card"><span class="point__rond" aria-hidden="true"></span><span class="point__etiquette" aria-hidden="true"><strong>All my skills</strong><span>The card</span></span></button><button type="button" class="point" data-objet="parcours" data-destination="parcours" aria-label="My background — The sheet"><span class="point__rond" aria-hidden="true"></span><span class="point__etiquette" aria-hidden="true"><strong>My background</strong><span>The sheet</span></span></button><button type="button" class="point" data-objet="radio" data-action="radio" aria-label="Change station — The radio"><span class="point__rond" aria-hidden="true"></span><span class="point__etiquette" aria-hidden="true"><strong>Change station</strong><span>The radio</span></span></button><button type="button" class="point" data-objet="console" data-action="console" aria-label="My games — The handheld console"><span class="point__rond" aria-hidden="true"></span><span class="point__etiquette" aria-hidden="true"><strong>My games</strong><span>The handheld console</span></span></button><button type="button" class="point" data-objet="caisson" data-action="caisson" aria-label="The drawers — Under the desk"><span class="point__rond" aria-hidden="true"></span><span class="point__etiquette" aria-hidden="true"><strong>The drawers</strong><span>Under the desk</span></span></button><button type="button" class="point" data-objet="tiroir:objectifs2" data-action="tiroir2" aria-label="Open the drawer — The desk drawer"><span class="point__rond" aria-hidden="true"></span><span class="point__etiquette" aria-hidden="true"><strong>Open the drawer</strong><span>The desk drawer</span></span></button><button type="button" class="point" data-objet="fisheye" data-action="fisheye" aria-label="Look inside — An ultra-wide-angle lens"><span class="point__rond" aria-hidden="true"></span><span class="point__etiquette" aria-hidden="true"><strong>Look inside</strong><span>An ultra-wide-angle lens</span></span></button><button type="button" class="point" data-objet="tiroir:surprise" data-action="surprise" aria-label="What&#39;s in this drawer? — An unlabelled drawer"><span class="point__rond" aria-hidden="true"></span><span class="point__etiquette" aria-hidden="true"><strong>What&#39;s in this drawer?</strong><span>An unlabelled drawer</span></span></button><button type="button" class="point" data-objet="tiroir:objectifs" data-action="tiroir" aria-label="Open the drawer — The lens drawer"><span class="point__rond" aria-hidden="true"></span><span class="point__etiquette" aria-hidden="true"><strong>Open the drawer</strong><span>The lens drawer</span></span></button><button type="button" class="point" data-objet="tiroir:secret" data-action="secret" aria-label="A keyhole… — A locked drawer"><span class="point__rond" aria-hidden="true"></span><span class="point__etiquette" aria-hidden="true"><strong>A keyhole…</strong><span>A locked drawer</span></span></button><button type="button" class="point" data-objet="tasse" data-tasse aria-label="Coffee? — The coffee cup"><span class="point__rond" aria-hidden="true"></span><span class="point__etiquette" aria-hidden="true"><strong>Coffee?</strong><span>The coffee cup</span></span></button><a class="point" data-objet="cadre:travail" data-lien href="https://github.com/Dantenos/factarena" target="_blank" rel="noopener" aria-label="FactArena"><span class="point__rond" aria-hidden="true"></span><span class="point__etiquette" aria-hidden="true"><strong>FactArena</strong><span>The picture</span></span></a><a class="point" data-objet="cadre:doont" data-lien href="#jouer" aria-label="DOONT_Rouille, running in Rouille"><span class="point__rond" aria-hidden="true"></span><span class="point__etiquette" aria-hidden="true"><strong>DOONT_Rouille, running in Rouille</strong><span>The picture</span></span></a><span class="zone" data-zone="decouvrir" data-cache="true">Meet me</span><span class="zone" data-zone="travail" data-cache="true">My work</span><span class="zone" data-zone="pause" data-cache="true">Take a break</span><span class="zone" data-zone="contact" data-cache="true">Get in touch</span><button type="button" class="pieuvre-cible" id="pieuvre-cible" aria-label="The little octopus on the desk: open her bubble" aria-haspopup="dialog" aria-controls="bulle" hidden></button></div>
+  <p class="clin" id="clin" role="status" hidden></p>
+  <button type="button" class="pieuvre-psst" id="pieuvre-psst" aria-label="The little octopus is waving: ask her a question" hidden>Psst…</button>
+  <div class="intro tako-carte" id="intro">
+    <p class="intro__sur">MajorTakito · Lille, after the rain</p>
+    <h1>Édouard Lantenois</h1>
+    <p class="intro__metier">Developer · trained at 42 Paris</p>
+    <p class="intro__dispo"><span class="intro__voyant" aria-hidden="true"></span>Available for an internship now, then a work-study placement from January 2027, under a fixed-term or permanent apprenticeship or professional training contract following 42&#39;s schedule</p>
+    <p class="intro__accroche">I build websites, custom tools and AI automations for independent professionals and small businesses.</p>
+    <p class="intro__mascotte">I also create 3D mascots: <button type="button" class="intro__rencontre" data-rencontre aria-haspopup="dialog" hidden>Meet the mascot</button><a class="intro__rencontre-lien" href="#creations-pieuvre">How I made her</a></p>
+    <nav class="intro__portes" aria-label="What are you looking for?"><a class="porte" href="#qui-suis-je" data-porte="recrute"><strong>I&#39;m hiring</strong><span>profile, availability and CV</span></a><a class="porte" href="#services" data-porte="projet"><strong>I have a project</strong><span>packages and services</span></a></nav>
+    <div class="intro__actions">
+      <button type="button" class="tako-bouton tako-bouton--principal" id="explorer">Enter the workshop</button>
+      <a class="tako-bouton" href="/en/cv.html" id="intro-cv">View CV</a>
+      <a class="tako-bouton" href="#presentation" id="voir-presentation">Read the presentation</a>
+      <button type="button" class="intro__lien"  data-pieuvre-question aria-haspopup="dialog" hidden>Any questions?</button>
+    </div>
+    <p class="intro__contact"><a href="#creations">My projects</a> · <a class="" href="#contact" data-courriel="390e061b171ef0cbfdf2d4c6c5da92a5b8" data-courriel-texte>contact [at] oktako.fr</a></p>
+  </div>
+  <div class="ciel-choix" id="ciel-choix" role="group" aria-label="Change the sky beyond the window"><button type="button" class="ciel-choix__vignette" data-ciel-ambiance="nuit" aria-pressed="false"><img src="/cadres/ciel-nuit.webp" alt="" width="96" height="54" decoding="async"><span>Night</span></button><button type="button" class="ciel-choix__vignette" data-ciel-ambiance="jour" aria-pressed="false"><img src="/cadres/ciel-jour.webp" alt="" width="96" height="54" decoding="async"><span>Day</span></button><button type="button" class="ciel-choix__vignette" data-ciel-ambiance="doree" aria-pressed="false"><img src="/cadres/ciel-doree.webp" alt="" width="96" height="54" decoding="async"><span>Golden hour</span></button><button type="button" class="ciel-choix__vignette" data-ciel-ambiance="crepuscule" aria-pressed="false"><img src="/cadres/ciel-crepuscule.webp" alt="" width="96" height="54" decoding="async"><span>Twilight</span></button>
+  <div class="ciel" id="ciel">
+    <button type="button" class="ciel-choix__vignette ciel__ouvrir" id="ciel-ouvrir" aria-expanded="false" aria-controls="ciel-panneau"><span class="ciel__picto" aria-hidden="true">☁</span><span>Weather</span></button>
+    <div class="ciel__panneau" id="ciel-panneau" hidden>
+      <div class="ciel__ligne" role="group" aria-label="Weather"><button type="button" data-ciel-meteo="auto" aria-pressed="true">Auto</button><button type="button" data-ciel-meteo="degage" aria-pressed="false"><span aria-hidden="true">☀</span> Clear</button><button type="button" data-ciel-meteo="nuages" aria-pressed="false"><span aria-hidden="true">☁</span> Clouds</button><button type="button" data-ciel-meteo="pluie" aria-pressed="false"><span aria-hidden="true">☂</span> Rain</button><button type="button" data-ciel-meteo="averse" aria-pressed="false">Shower</button><button type="button" data-ciel-meteo="orage" aria-pressed="false"><span aria-hidden="true">ϟ</span> Thunderstorm</button><button type="button" data-ciel-meteo="brouillard" aria-pressed="false"><span aria-hidden="true">≋</span> Fog</button><button type="button" data-ciel-meteo="neige" aria-pressed="false"><span aria-hidden="true">❄</span> Snow</button></div>
+      <div class="ciel__ligne" role="group" aria-label="Time of day"><button type="button" data-ciel-ambiance="auto" aria-pressed="true">Follow the time</button></div>
+      <p class="ciel__etat" id="ciel-etat"></p>
+      
+      <p class="ciel__note">Nothing leaves this page: time comes from your device; simulated weather changes every 4 minutes 20 seconds.</p>
+    </div>
+  </div>
+</div>
+  <p class="piece__aide" id="aide" hidden>Drag to look · Double-click to centre · Escape to go back</p>
+  <button type="button" class="tako-bouton piece__retour-intro" id="retour-intro" hidden>Presentation</button>
+  <button type="button" class="tako-bouton piece__recentrer" id="recentrer" hidden>Centre view</button>
+  <button type="button" class="tako-bouton piece__montrer" id="montrer" aria-label="Show clickable objects" hidden>Show hotspots</button>
+  <button type="button" class="tako-bouton piece__remonter" id="remonter" hidden><span aria-hidden="true">↑</span> Back to the desk</button>
+</section>
+
+<main id="presentation" tabindex="-1">
+  <div class="presentation__tete">
+    <p class="rubrique__sur">Presentation</p>
+    <p class="presentation__chapo"><strong>Édouard Lantenois</strong>, developer based in Lille. I trained at 42 Paris, completing the common core in September 2026. Under the MajorTakito name, I build websites, custom tools and automations.</p>
+    <p class="presentation__dispo">Available for an internship now, then a work-study placement from January 2027, under a fixed-term or permanent apprenticeship or professional training contract following 42&#39;s schedule · <a href="/en/cv.html">Printable CV</a> · <a href="/en/offre.html">The Studio offer</a> · <a href="#services">Services</a></p>
+    <nav class="sommaire-rubriques" aria-label="Presentation sections"><ul><li><a href="#qui-suis-je">About me</a></li><li><a href="#parcours">My background</a></li><li><a href="#competences">What I can do</a></li><li><a href="#creations">My projects</a></li><li><a href="#services">Services</a></li><li><a href="#carnet">Workshop journal</a></li><li><a href="#jouer">Rouille, my kernel</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+  </div>
+  
+<section id="qui-suis-je" class="rubrique" aria-labelledby="t-qui">
+  <p class="rubrique__sur">The screen</p>
+  <h2 id="t-qui">About me</h2>
+  <div class="dispo tako-carte">
+    <p class="dispo__texte"><strong>Available for an internship now, then a work-study placement from January 2027, under a fixed-term or permanent apprenticeship or professional training contract following 42&#39;s schedule.</strong></p>
+    <p class="dispo__actions"><a class="tako-bouton bouton--plein" href="/en/cv.html">View CV imprimable</a> <a class="tako-bouton" href="#contact" data-courriel="390e061b171ef0cbfdf2d4c6c5da92a5b8" data-objet="Internship or work-study opportunity" data-corps="Hello,
+
+Internship or work-study placement: 
+Responsibilities: 
+Company: 
+Location or remote work: 
+
+">Offer an internship or work-study placement</a></p>
+  </div>
+  <div class="prose"><p>I write C, C++, Python and TypeScript. At 42 Paris, I built a Unix shell, an HTTP server and a Docker infrastructure, then led a team of five on FactArena and wrote its AI service.</p><p>Under the MajorTakito name, I also build my own tools: a team of coding agents held to account by mutation tests, a sales engine in Rust, and the workshop you&#39;re visiting.</p></div>
+  <h3>Background</h3>
+  <ol class="frise"><li><span class="frise__date">2024 – 2026</span><span class="frise__titre">42 Paris</span><span class="frise__detail">Common core completed in September 2026, as part of a programme preparing for a French RNCP level 6 qualification.</span></li><li><span class="frise__date">January – July 2023</span><span class="frise__titre">Digital project manager · Metagellan / Web3Lille</span><span class="frise__detail">Coordinated creative and technical teams and tracked deliverables.</span></li><li><span class="frise__date">2022</span><span class="frise__titre">ESJ Lille diploma</span><span class="frise__detail">Print and digital journalism, French RNCP level 6 qualification, with honours.</span></li><li><span class="frise__date">2017 – 2024</span><span class="frise__titre">Regional press</span><span class="frise__detail">Print and web reporter for Le Télégramme, La Voix du Nord, Le Dauphiné Libéré and Le Progrès. Photojournalist for L&#39;Union. Writing, reporting, photography and video. Checking sources, distilling information and meeting deadlines.</span></li><li><span class="frise__date">2014</span><span class="frise__titre">Bachelor&#39;s degree in Art History and Heritage · University of Reims</span></li><li><span class="frise__date"></span><span class="frise__titre">One year of Applied Languages / History · Sorbonne</span></li></ol>
+  <h3>Technical skills</h3>
+  <dl class="pratique"><div><dt>42 Paris</dt><dd>C · C++ · Python · TypeScript · SQL</dd></div><div><dt>Backend</dt><dd>FastAPI · NestJS · REST APIs · SSE · PostgreSQL</dd></div><div><dt>Tools</dt><dd>Git · Linux · Bash · Docker/Compose · nginx</dd></div><div><dt>Learning</dt><dd>Rust · Go · .NET next</dd></div></dl>
+  <p class="qui__competences"><a href="#parcours">My background</a> · <a href="#competences">What I can do</a></p>
+  <p class="note">French — native · English — C1 · Spanish — B1</p>
+</section>
+  
+<section id="parcours" class="rubrique parcours" aria-labelledby="t-parcours">
+  <p class="rubrique__sur">The sheet</p>
+  <h2 id="t-parcours">My background</h2>
+  <p class="parcours__chapo">Most recent first.</p>
+  <ol class="jalons" data-parcours>
+    <li class="jalon"><p class="jalon__annee">2026</p><h3 class="jalon__titre">MajorTakito, my workshop</h3><p class="jalon__phrase">I design and sell websites, tools and automations as a sole trader under France&#39;s micro-enterprise regime.</p><p class="jalon__preuve"><a href="https://studio.oktako.fr/studio.html" rel="noopener">Clé &amp; Cadre</a></p></li>
+    <li class="jalon"><p class="jalon__annee">November 2024</p><h3 class="jalon__titre">42 Paris</h3><p class="jalon__phrase">Started developer training on 4 November 2024.</p><p class="jalon__preuve"><a href="https://github.com/Dantenos/factarena" rel="noopener">FactArena, a team project at 42</a></p></li>
+    <li class="jalon"><p class="jalon__annee">January 2023 – July 2023</p><h3 class="jalon__titre">Digital project manager · Metagellan / Web3Lille</h3><p class="jalon__phrase">Coordinated creative and technical teams.</p></li>
+    <li class="jalon"><p class="jalon__annee">2022</p><h3 class="jalon__titre">ESJ Lille diploma</h3><p class="jalon__phrase">Print and digital journalism, French RNCP level 6 qualification.</p></li>
+    <li class="jalon"><p class="jalon__annee">2017 – 2024</p><h3 class="jalon__titre">Regional press</h3><p class="jalon__phrase">Print and web reporter for Le Télégramme, La Voix du Nord, Le Dauphiné Libéré and Le Progrès. Photojournalist for L&#39;Union. Writing, reporting, photography and video.</p></li>
+  </ol>
+</section>
+  
+<section id="competences" class="rubrique competences" aria-labelledby="t-competences">
+  <p class="rubrique__sur">The card</p>
+  <h2 id="t-competences">What I can do</h2>
+  <ul class="savoirs" data-competences>
+    <li class="savoir"><h3 class="savoir__libelle">Python and Rust</h3><p class="savoir__phrase">Services and tools that run on my server every day.</p><p class="savoir__preuves"><a href="https://github.com/Dantenos/factarena" rel="noopener">FactArena (Python, public repository)</a></p></li>
+    <li class="savoir"><h3 class="savoir__libelle">Websites and web interfaces</h3><p class="savoir__phrase">HTML, CSS and JavaScript; three.js for this workshop, React for FactArena.</p><p class="savoir__preuves">This website · <a href="https://github.com/Dantenos/factarena" rel="noopener">FactArena</a></p></li>
+    <li class="savoir"><h3 class="savoir__libelle">Linux and servers</h3><p class="savoir__phrase">A server I administer myself: systemd, Caddy, backups and deployments.</p></li>
+    <li class="savoir"><h3 class="savoir__libelle">Applied AI</h3><p class="savoir__phrase">Source-grounded retrieval (RAG) and coding agents governed by tests.</p><p class="savoir__preuves"><a href="https://github.com/Dantenos/factarena" rel="noopener">FactArena</a></p></li>
+    <li class="savoir"><h3 class="savoir__libelle">Testing and quality</h3><p class="savoir__phrase">A rule only counts if a test checks it; mutation tests check the tests themselves.</p></li>
+    <li class="savoir"><h3 class="savoir__libelle">Product and sales</h3><p class="savoir__phrase">A live offer, with prices, quotes and legal notices.</p><p class="savoir__preuves"><a href="https://studio.oktako.fr/studio.html" rel="noopener">Clé &amp; Cadre</a></p></li>
+    <li class="savoir"><h3 class="savoir__libelle">Before code</h3><p class="savoir__phrase">Regional press from 2017 to 2024: writing, reporting, photography and video. Six months as a digital project manager at a start-up in 2023.</p></li>
+  </ul>
+</section>
+  
+<section id="creations" class="rubrique" aria-labelledby="t-creations">
+  <p class="rubrique__sur">The folders</p>
+  <h2 id="t-creations">My projects</h2>
+  <aside class="une tako-carte" aria-labelledby="une-titre">
+    <p class="une__sur">The main example</p>
+    <h3 id="une-titre">FactArena</h3>
+    <p>FactArena best shows how I work: designing a multi-service application, keeping AI grounded in sources and coordinating a team of five.</p>
+    <p class="une__equipe">ft_transcendence · 42 Paris · team of five · tech lead. A team project: everyone&#39;s contribution can be checked in the public repository&#39;s Git history.</p>
+    <p class="une__actions"><a class="tako-bouton bouton--plein" href="#creations-factarena">Read about FactArena</a> <a class="tako-bouton" href="https://github.com/Dantenos/factarena" rel="noopener">GitHub repository</a></p>
+  </aside>
+  <p class="prose creations__intro">School projects, personal tools and a live service. The badge shows each project&#39;s status: <strong>demonstration</strong> (built and ready to show), <strong>prototype</strong> (working, not yet delivered to others) or <strong>established service</strong> (public offer online). Explorations without evidence are not shown.</p>
+  <ul class="sommaire" aria-label="All projects">
+    <li><a class="sommaire__lien" href="#creations-factarena"><span class="sommaire__titre">FactArena</span><span class="tako-badge statut statut--prototype">prototype</span><span class="sommaire__sous">ft_transcendence · 42 Paris · team of five · tech lead</span><span class="sommaire__resume">A multiplayer fact-checking game: players watch short viral videos, bet virtual credits and decide “fact” or “fake”. I was the project&#39;s tech lead and architect, and wrote its AI service.</span><span class="sommaire__ouvrir" aria-hidden="true">View project →</span></a></li>
+    <li><a class="sommaire__lien" href="#creations-pieuvre"><span class="sommaire__titre">The little octopus, from creation to web integration</span><span class="tako-badge statut statut--demo">demonstration</span><span class="sommaire__sous">This website&#39;s 3D mascot · Blender, glTF, three.js</span><span class="sommaire__resume">The little octopus on the desk is a 3D mascot I created end to end: its model, rig, expressions and animations in Blender, then its real-time 3D integration on the web. Here, she responds to visitors&#39; gestures.</span><span class="sommaire__ouvrir" aria-hidden="true">View project →</span></a></li>
+    <li><a class="sommaire__lien" href="#creations-oktako-agents"><span class="sommaire__titre">MajorTakito, coordinating coding agents</span><span class="tako-badge statut statut--prototype">prototype</span><span class="sommaire__sous">Personal project · design, architecture and safeguards</span><span class="sommaire__resume">A coordinator breaks work into tasks and assigns them to coding agents (Claude Code, Codex), up to fifteen in parallel, each isolated in its own copy of the repository. I design the architecture, rules and tests. An internal tool, not publicly available.</span><span class="sommaire__ouvrir" aria-hidden="true">View project →</span></a></li>
+    <li><a class="sommaire__lien" href="#creations-moteur-commercial"><span class="sommaire__titre">MajorTakito&#39;s sales engine</span><span class="tako-badge statut statut--prototype">prototype</span><span class="sommaire__sous">Rust · quotes, evidence and prospecting</span><span class="sommaire__resume">An internal Rust tool that prepares quotes, evidence and prospecting, covered by more than 2,000 automated tests.</span><span class="sommaire__ouvrir" aria-hidden="true">View project →</span></a></li>
+    <li><a class="sommaire__lien" href="#creations-rouille"><span class="sommaire__titre">Rouille</span><span class="tako-badge statut statut--demo">demonstration</span><span class="sommaire__sous">A hobby i686 kernel and a small retro desktop, written in Rust</span><span class="sommaire__resume">A no_std kernel that boots in 32-bit protected mode into an original desktop: windows, an in-memory notepad, Minesweeper and a CMOS clock. An experiment, not a product.</span><span class="sommaire__ouvrir" aria-hidden="true">View project →</span></a></li>
+    <li><a class="sommaire__lien" href="#creations-webserv"><span class="sommaire__titre">Webserv</span><span class="tako-badge statut statut--demo">demonstration</span><span class="sommaire__sous">C++ · 42 Paris</span><span class="sommaire__resume">A non-blocking HTTP/1.1 server: poll(), concurrent connections, CGI, uploads and configuration.</span><span class="sommaire__ouvrir" aria-hidden="true">View project →</span></a></li>
+    <li><a class="sommaire__lien" href="#creations-minishell"><span class="sommaire__titre">Minishell</span><span class="tako-badge statut statut--demo">demonstration</span><span class="sommaire__sous">C · 42 Paris</span><span class="sommaire__resume">A Unix shell: parsing, processes, pipes, redirections and POSIX signals.</span><span class="sommaire__ouvrir" aria-hidden="true">View project →</span></a></li>
+    <li><a class="sommaire__lien" href="#creations-inception"><span class="sommaire__titre">Inception</span><span class="tako-badge statut statut--demo">demonstration</span><span class="sommaire__sous">Docker/Linux · 42 Paris</span><span class="sommaire__resume">Multi-container infrastructure: nginx/TLS, WordPress, MariaDB and isolated networks.</span><span class="sommaire__ouvrir" aria-hidden="true">View project →</span></a></li>
+    <li><a class="sommaire__lien" href="#creations-cle-et-cadre"><span class="sommaire__titre">Clé &amp; Cadre</span><span class="tako-badge statut statut--service">established service</span><span class="sommaire__sous">Photography and video for short-term rentals</span><span class="sommaire__resume">Photography, vertical video and listing copy for short-term rentals in Lille and the Paris region.</span><span class="sommaire__ouvrir" aria-hidden="true">View project →</span></a></li>
+  </ul>
+  <div class="fiches">
+    <article class="fiche tako-carte" id="creations-factarena" aria-labelledby="f-factarena">
+      <header><h3 id="f-factarena">FactArena</h3><span class="tako-badge statut statut--prototype">prototype</span></header>
+      <p class="fiche__sous">ft_transcendence · 42 Paris · team of five · tech lead · 2025–2026</p>
+      <p>A multiplayer fact-checking game: players watch short viral videos, bet virtual credits and decide “fact” or “fake”. I was the project&#39;s tech lead and architect, and wrote its AI service.</p>
+      <ul><li>Python/FastAPI AI service: pgvector schema and HNSW index, Mistral embeddings, retrieval, SSE answer streaming (source-grounded assistant and open chat), model-based message moderation and rate limiting.</li><li>A sourced corpus: 1,653 passages shipped with the repository and their precomputed vectors — published fact-checks, verification articles, and figures from INSEE, Eurostat and the World Bank — plus 54 manually verified clips.</li><li>The decision behind the game: the winning verdict comes from a published answer stored in the database, never from the model. AI explains an already established verdict; it does not judge the game.</li><li>On the frontend: pages connected to the real API, the friends screen, game history, the 42 OAuth callback and responsive layouts.</li></ul>
+      <p class="fiche__technos">Python · FastAPI · pgvector · Mistral · SSE · NestJS · PostgreSQL · Docker</p>
+      <div class="equipe"><h4>The team</h4><p>A team project: everyone&#39;s contribution can be checked in the public repository&#39;s Git history.</p><ul><li><strong>elanteno</strong> (me) : tech lead and architect, AI service (Python)</li><li><strong>slario</strong> : DevOps and project management: Docker Compose, nginx and TLS, continuous integration</li><li><strong>alaroque</strong> : backend: NestJS application, authentication, game loop, WebSockets, betting and credits</li><li><strong>krfranco</strong> : frontend and Product Owner: visual identity, theme, home, profile and lobby pages</li><li><strong>oztozdem</strong> : real-time frontend: game screen, chat, statistics and verdict reveals</li></ul></div>
+      <p class="fiche__liens"><a href="https://github.com/Dantenos/factarena" rel="noopener">GitHub repository</a></p>
+      
+      <p class="fiche__source">Public code: GitHub repository, with individual contributions in the Git history</p>
+      <nav class="fiche__suite" aria-label="Other projects">
+        <a href="#creations-cle-et-cadre" rel="prev"><span aria-hidden="true">← </span>Clé &amp; Cadre</a>
+        <a href="#creations">All projects</a>
+        <a href="#creations-pieuvre" rel="next">The little octopus, from creation to web integration<span aria-hidden="true"> →</span></a>
+      </nav>
+    </article>
+    <article class="fiche tako-carte" id="creations-pieuvre" aria-labelledby="f-pieuvre">
+      <header><h3 id="f-pieuvre">The little octopus, from creation to web integration</h3><span class="tako-badge statut statut--demo">demonstration</span></header>
+      <p class="fiche__sous">This website&#39;s 3D mascot · Blender, glTF, three.js · 2026</p>
+      <p>The little octopus on the desk is a 3D mascot I created end to end: its model, rig, expressions and animations in Blender, then its real-time 3D integration on the web. Here, she responds to visitors&#39; gestures.</p>
+      <ul><li>Model and rig scripted in Blender: the mantle and eight arms in a single mesh, eyes, eyelids, a mouth with seven shapes and four hats. No generated images.</li><li>A library of 28 animated actions: anticipation, volume-preserving squash and stretch, and damped follow-through. The website serves 19 actions that her little brain can play: breathing, waving, clapping, sheltering under an umbrella and falling asleep.</li><li>Gaze calculated in the browser: her eyes follow the pointer or hovered object within limits set in Blender.</li><li>A jump onto the stage: she crouches, follows a true parabola, squashes on landing and straightens up.</li><li>The Blender → GLB → three.js pipeline: a glTF export written for this site (1.3 MB), read by the standard three.js loader; Blender-computed vertices provide a reference with a 1 mm tolerance.</li><li>On phones, a target of at least 44 px. With animations off, a still pose. Without 3D, an image; the rest of the site stays usable.</li><li>Still experimental: walking is not connected, she does not speak, and a stylised character alone does not demonstrate a realistic style.</li></ul>
+      <p class="fiche__technos">Blender · Python · glTF · three.js · WebGL · JavaScript</p>
+      
+      
+      <p class="fiche__rencontre"><button type="button" class="tako-bouton tako-bouton--principal" data-rencontre aria-haspopup="dialog" hidden>Meet the mascot</button></p>
+      <p class="fiche__source">A live demonstration on this site: the little octopus on the desk&#39;s drawer unit.</p>
+      <nav class="fiche__suite" aria-label="Other projects">
+        <a href="#creations-factarena" rel="prev"><span aria-hidden="true">← </span>FactArena</a>
+        <a href="#creations">All projects</a>
+        <a href="#creations-oktako-agents" rel="next">MajorTakito, coordinating coding agents<span aria-hidden="true"> →</span></a>
+      </nav>
+    </article>
+    <article class="fiche tako-carte" id="creations-oktako-agents" aria-labelledby="f-oktako-agents">
+      <header><h3 id="f-oktako-agents">MajorTakito, coordinating coding agents</h3><span class="tako-badge statut statut--prototype">prototype</span></header>
+      <p class="fiche__sous">Personal project · design, architecture and safeguards · 2026</p>
+      <p>A coordinator breaks work into tasks and assigns them to coding agents (Claude Code, Codex), up to fifteen in parallel, each isolated in its own copy of the repository. I design the architecture, rules and tests. An internal tool, not publicly available.</p>
+      <ul><li>My role: architecture, task breakdown, specifications and acceptance criteria, review before merging, and conflict resolution.</li><li>Every rule is proved by deliberately breaking it (mutation testing); memory limits and a compilation lock control resource use.</li><li>Agents isolated by the Linux kernel (Landlock, cgroups).</li><li>The principle: the machine prepares, the human approves; nothing is sent to anyone without a click.</li></ul>
+      <p class="fiche__technos">Rust · Python · Bash · Git · Linux · Mutation testing</p>
+      
+      
+      
+      <p class="fiche__source">An internal tool used on a personal Linux server; no public demo</p>
+      <nav class="fiche__suite" aria-label="Other projects">
+        <a href="#creations-pieuvre" rel="prev"><span aria-hidden="true">← </span>The little octopus, from creation to web integration</a>
+        <a href="#creations">All projects</a>
+        <a href="#creations-moteur-commercial" rel="next">MajorTakito&#39;s sales engine<span aria-hidden="true"> →</span></a>
+      </nav>
+    </article>
+    <article class="fiche tako-carte" id="creations-moteur-commercial" aria-labelledby="f-moteur-commercial">
+      <header><h3 id="f-moteur-commercial">MajorTakito&#39;s sales engine</h3><span class="tako-badge statut statut--prototype">prototype</span></header>
+      <p class="fiche__sous">Rust · quotes, evidence and prospecting · 2026</p>
+      <p>An internal Rust tool that prepares quotes, evidence and prospecting, covered by more than 2,000 automated tests.</p>
+      
+      <p class="fiche__technos">Rust</p>
+      
+      
+      
+      <p class="fiche__source">Internal tool, not publicly available</p>
+      <nav class="fiche__suite" aria-label="Other projects">
+        <a href="#creations-oktako-agents" rel="prev"><span aria-hidden="true">← </span>MajorTakito, coordinating coding agents</a>
+        <a href="#creations">All projects</a>
+        <a href="#creations-rouille" rel="next">Rouille<span aria-hidden="true"> →</span></a>
+      </nav>
+    </article>
+    <article class="fiche tako-carte" id="creations-rouille" aria-labelledby="f-rouille">
+      <header><h3 id="f-rouille">Rouille</h3><span class="tako-badge statut statut--demo">demonstration</span></header>
+      <p class="fiche__sous">A hobby i686 kernel and a small retro desktop, written in Rust · 2026</p>
+      <p>A no_std kernel that boots in 32-bit protected mode into an original desktop: windows, an in-memory notepad, Minesweeper and a CMOS clock. An experiment, not a product.</p>
+      <ul><li>Multiboot, GDT, IDT, PIC, PIT, PS/2 keyboard and mouse, Bochs DISPI framebuffer.</li><li>A first-fit allocator with coalescing free lists, tested on the host.</li><li>Replayed on 22 October 2026: 25 host tests passed, boot observed under QEMU (-kernel and GRUB ISO).</li></ul>
+      <p class="fiche__technos">Rust · no_std · x86 · QEMU</p>
+      
+      <p class="fiche__liens"><a href="/noyau/" rel="noopener">Boot it in your browser</a></p>
+      
+      <p class="fiche__source">Playable demo on this site; boot rechecked on 27 October 2026</p>
+      <nav class="fiche__suite" aria-label="Other projects">
+        <a href="#creations-moteur-commercial" rel="prev"><span aria-hidden="true">← </span>MajorTakito&#39;s sales engine</a>
+        <a href="#creations">All projects</a>
+        <a href="#creations-webserv" rel="next">Webserv<span aria-hidden="true"> →</span></a>
+      </nav>
+    </article>
+    <article class="fiche tako-carte" id="creations-webserv" aria-labelledby="f-webserv">
+      <header><h3 id="f-webserv">Webserv</h3><span class="tako-badge statut statut--demo">demonstration</span></header>
+      <p class="fiche__sous">C++ · 42 Paris · 2024–2026</p>
+      <p>A non-blocking HTTP/1.1 server: poll(), concurrent connections, CGI, uploads and configuration.</p>
+      
+      <p class="fiche__technos">C++ · HTTP · poll()</p>
+      
+      
+      
+      <p class="fiche__source">Project passed at 42 Paris · code not published</p>
+      <nav class="fiche__suite" aria-label="Other projects">
+        <a href="#creations-rouille" rel="prev"><span aria-hidden="true">← </span>Rouille</a>
+        <a href="#creations">All projects</a>
+        <a href="#creations-minishell" rel="next">Minishell<span aria-hidden="true"> →</span></a>
+      </nav>
+    </article>
+    <article class="fiche tako-carte" id="creations-minishell" aria-labelledby="f-minishell">
+      <header><h3 id="f-minishell">Minishell</h3><span class="tako-badge statut statut--demo">demonstration</span></header>
+      <p class="fiche__sous">C · 42 Paris · 2024–2026</p>
+      <p>A Unix shell: parsing, processes, pipes, redirections and POSIX signals.</p>
+      
+      <p class="fiche__technos">C · POSIX</p>
+      
+      
+      
+      <p class="fiche__source">Project passed at 42 Paris · code not published</p>
+      <nav class="fiche__suite" aria-label="Other projects">
+        <a href="#creations-webserv" rel="prev"><span aria-hidden="true">← </span>Webserv</a>
+        <a href="#creations">All projects</a>
+        <a href="#creations-inception" rel="next">Inception<span aria-hidden="true"> →</span></a>
+      </nav>
+    </article>
+    <article class="fiche tako-carte" id="creations-inception" aria-labelledby="f-inception">
+      <header><h3 id="f-inception">Inception</h3><span class="tako-badge statut statut--demo">demonstration</span></header>
+      <p class="fiche__sous">Docker/Linux · 42 Paris · 2024–2026</p>
+      <p>Multi-container infrastructure: nginx/TLS, WordPress, MariaDB and isolated networks.</p>
+      
+      <p class="fiche__technos">Docker · nginx · TLS · MariaDB</p>
+      
+      
+      
+      <p class="fiche__source">Project passed at 42 Paris · code not published</p>
+      <nav class="fiche__suite" aria-label="Other projects">
+        <a href="#creations-minishell" rel="prev"><span aria-hidden="true">← </span>Minishell</a>
+        <a href="#creations">All projects</a>
+        <a href="#creations-cle-et-cadre" rel="next">Clé &amp; Cadre<span aria-hidden="true"> →</span></a>
+      </nav>
+    </article>
+    <article class="fiche tako-carte" id="creations-cle-et-cadre" aria-labelledby="f-cle-et-cadre">
+      <header><h3 id="f-cle-et-cadre">Clé &amp; Cadre</h3><span class="tako-badge statut statut--service">established service</span></header>
+      <p class="fiche__sous">Photography and video for short-term rentals · 2026</p>
+      <p>Photography, vertical video and listing copy for short-term rentals in Lille and the Paris region.</p>
+      
+      <p class="fiche__technos">Photography · Video · Writing</p>
+      
+      <p class="fiche__liens"><a href="https://studio.oktako.fr/" rel="noopener">studio.oktako.fr</a></p>
+      
+      <p class="fiche__source">Public offer online at studio.oktako.fr</p>
+      <nav class="fiche__suite" aria-label="Other projects">
+        <a href="#creations-inception" rel="prev"><span aria-hidden="true">← </span>Inception</a>
+        <a href="#creations">All projects</a>
+        <a href="#creations-factarena" rel="next">FactArena<span aria-hidden="true"> →</span></a>
+      </nav>
+    </article>
+  </div>
+</section>
+  
+<section id="services" class="rubrique" aria-labelledby="t-services">
+  <p class="rubrique__sur">The workbench</p>
+  <h2 id="t-services">Services</h2>
+  <p class="prose">For independent professionals, shops and small businesses. The Studio offers three fixed-price packages; every other project starts with a conversation, then a written quote.</p>
+  <p class="services__devis"><a data-devis class="tako-bouton bouton--plein" href="#contact" data-courriel="390e061b171ef0cbfdf2d4c6c5da92a5b8" data-objet="Quote request" data-corps="Hello,
+
+What I want to do: 
+Who it&#39;s for: 
+When I need it: 
+What already exists: 
+
+">Request a quote</a></p>
+  <ul class="offres">
+    <li class="offre tako-carte" id="services-stock"><h3>Your shop&#39;s inventory</h3><p class="offre__tarif">On request</p><p>You want to see what&#39;s in stock today and check that a delivery has been recorded.</p><p><strong>What you receive :</strong> An inventory management project in beta: an initial conversation to check your needs, based on a prototype for receiving deliveries and tracking batches. Its suitability for shops still needs to be tested with you.</p><p class="offre__preuve">The evidence : <a href="/stock/index.html">Try receiving a delivery: 4 notebooks + 6 received = 10 in stock</a></p></li>
+    <li class="offre tako-carte" id="services-site"><h3>Your website</h3><p class="offre__tarif">On request</p><p>You want a clear, fast, tracker-free website that presents your business and is easy to update.</p><p><strong>What you receive :</strong> A lightweight, custom website with simple hosting, readable on phones and without JavaScript.</p><p class="offre__preuve">The evidence : <a href="/exemple-sobre/index.html">A simple example: a page under 6 KB, with no scripts or external resources</a></p></li>
+    <li class="offre tako-carte" id="services-mascotte"><h3>A living website, with its own 3D mascot</h3><p class="offre__tarif">Fixed price, from 1 900 €</p><p>You want a mascot that reflects your identity, welcomes visitors and responds to their gestures, on desktop and mobile.</p><p><strong>What you receive :</strong> I model and animate its 3D body, rig, expressions and gestures in Blender, then integrate it into your website in real-time 3D (glTF, three.js): a still pose when animations are off, an image when 3D is unavailable.</p><p class="offre__limites">Still to be tested: the little octopus demonstrates a stylised character. A realistic style, a very different visual identity or a speaking character would be developed separately; our first conversation helps establish this.</p><p class="offre__preuve">The evidence : <a href="#creations-pieuvre">The workshop&#39;s little octopus, from creation to web integration</a></p><p class="offre__lien"><a class="tako-bouton bouton--plein" href="/en/offre.html">See the three packages and prices</a></p><p class="offre__plus-loin">A mascot can go further, into a video game: OctoSnake, my game where you play as an octopus, is an example. <a href="/jeux/octosnake/">Play OctoSnake</a> <span class="offre__mention">Game in testing</span></p></li>
+    <li class="offre tako-carte" id="services-outil"><h3>Your custom tool</h3><p class="offre__tarif">On request</p><p>A task you repeat every week, an overflowing spreadsheet, or customer and quote tracking that needs sorting out.</p><p><strong>What you receive :</strong> A tool built around how you work, covered by tests, that you keep.</p><p class="offre__preuve">The evidence : <a href="/stock/index.html">A delivery checked once, an inventory updated</a></p></li>
+    <li class="offre tako-carte" id="services-automatisation"><h3>Your automations, including AI</h3><p class="offre__tarif">On request</p><p>Sort, search and summarise your documents or draft replies, while staying in control.</p><p><strong>What you receive :</strong> Automation with clear limits: the machine prepares, you approve; answers cite their sources.</p><p class="offre__preuve">The evidence : <a href="/stock/index.html">Receive a delivery after checking it: an example without AI, where you keep the final say</a></p></li>
+  </ul>
+  <h3>How it works</h3>
+  <ol class="etapes"><li>You describe what you need in a few lines.</li><li>We discuss it, in writing or on a call.</li><li>I send you a written quote.</li></ol>
+  <p class="services__devis"><a data-devis class="tako-bouton bouton--plein" href="#contact" data-courriel="390e061b171ef0cbfdf2d4c6c5da92a5b8" data-objet="Quote request" data-corps="Hello,
+
+What I want to do: 
+Who it&#39;s for: 
+When I need it: 
+What already exists: 
+
+">Request a quote</a> <span class="note">A draft opens in your email app: nothing is sent without you.</span></p>
+</section>
+  
+<section id="carnet" class="rubrique" aria-labelledby="t-carnet">
+  <p class="rubrique__sur">The notebook</p>
+  <h2 id="t-carnet">Workshop journal</h2>
+  <p class="prose">What I built, and when.</p>
+  <ol class="carnet">
+    <li class="carnet__entree" id="carnet-2026-11-16-le-pourboire-passe-a-la-mini-pieuvre"><p class="carnet__date"><time datetime="2026-11-16">16 Nov 2026</time></p><h3>Tipping moves to the little octopus</h3><p>The tip is no longer in the cup: the foam only offers a meeting, and the sugar makes “Thank you!” appear. Clicking the little octopus on the desk opens her bubble with a simple Ko-fi link at the top, and she holds out a tiny cup. Without 3D, the link is in the footer.</p></li>
+    <li class="carnet__entree" id="carnet-2026-10-30-une-ville-en-3d-derriere-la-fenetre"><p class="carnet__date"><time datetime="2026-10-30">30 Oct 2026</time></p><h3>A 3D city beyond the window</h3><p>The view through the window is no longer a flat image: it is a baked 3D model of central Lille — the belfry and Euralille — made in Blender and seen through the room&#39;s camera. The moon and fireworks pass behind the rooftops.</p></li>
+    <li class="carnet__entree" id="carnet-2026-10-30-doont-rouille-un-jeu-dans-rouille"><p class="carnet__date"><time datetime="2026-10-30">30 Oct 2026</time></p><h3>DOONT_Rouille: a game inside Rouille</h3><p>A first-person game runs inside the Rouille kernel: six levels, launched from its desktop icon. Escape returns to the desktop. It only starts when clicked.</p></li>
+    <li class="carnet__entree" id="carnet-2026-10-28-la-tasse-et-ko-fi"><p class="carnet__date"><time datetime="2026-10-28">28 Oct 2026</time></p><h3>The cup and Ko-fi</h3><p>Clicking the cup moves the camera closer and the foam shows two options: book a meeting or buy a coffee via a Ko-fi page. The latter is a simple link, with no platform widget or script. The same link appears in the standard presentation.</p></li>
+    <li class="carnet__entree" id="carnet-2026-10-28-un-ciel-qui-suit-l-heure"><p class="carnet__date"><time datetime="2026-10-28">28 Oct 2026</time></p><h3>A sky that follows the time</h3><p>Beyond the window, four baked moods: day, evening, night and rain. Time and timezone come from your device&#39;s clock; weather is chosen locally. No requests are sent to another website.</p></li>
+    <li class="carnet__entree" id="carnet-2026-10-22-rouille-demarre-a-nouveau"><p class="carnet__date"><time datetime="2026-10-22">22 Oct 2026</time></p><h3>Rouille boots again</h3><p>A full replay of the original archive with a pinned nightly toolchain: 25 host tests passed, the kernel compiled, boot observed under QEMU, and a GRUB ISO produced and booted. A recent Clippy lint fails on one line: recorded, not hidden.</p></li>
+    <li class="carnet__entree" id="carnet-2026-10-22-un-bureau-plutot-qu-une-page"><p class="carnet__date"><time datetime="2026-10-22">22 Oct 2026</time></p><h3>A desk instead of a page</h3><p>The start of the MajorTakito workshop: an interactive room to present my background and projects, with an equivalent standard presentation for those who prefer reading.</p></li>
+    <li class="carnet__entree" id="carnet-2026-09-tronc-commun-42-valide"><p class="carnet__date"><time datetime="2026-09">Sep 2026</time></p><h3>42 common core completed</h3><p>Completed the common core at 42 Paris.</p></li>
+    <li class="carnet__entree" id="carnet-2026-des-agents-des-lots-des-tests-qu-on-casse"><p class="carnet__date">2026</p><h3>Agents, tasks and tests we deliberately break</h3><p>Designing MajorTakito: a coordinator assigns tasks to isolated coding agents; every rule is proved by a mutation test. Around thirty tasks tested and released in a day.</p></li>
+    <li class="carnet__entree" id="carnet-2025-2026-factarena-a-cinq"><p class="carnet__date">2025–2026</p><h3>FactArena, a team of five</h3><p>Tech lead of a five-person team: a multiplayer fact-checking game whose AI service I wrote — source-grounded retrieval, SSE streaming and moderation.</p><p class="carnet__lien"><a href="https://github.com/Dantenos/factarena" rel="noopener">The repository on GitHub</a></p></li>
+  </ol>
+</section>
+  
+<section id="jouer" class="rubrique" aria-labelledby="t-jouer">
+  <p class="rubrique__sur">The little terminal</p>
+  <h2 id="t-jouer">Rouille, my kernel</h2>
+  <div class="rouille-portes">
+    <button type="button" class="tako-bouton tako-bouton--principal rouille-porte" data-entrer-rouille>Start Rouille</button>
+    <button type="button" class="tako-bouton tako-bouton--principal rouille-porte" data-entrer-rouille data-porte-doont>DOONT_Rouille</button>
+  </div>
+  <p class="note">The game is inside Rouille: Start → DOONT_Rouille. <span class="tactile-seul">DOONT_Rouille is played with the keyboard.</span></p>
+  <p class="note">Nothing loads until you click (3.6 MB). <span class="clavier-seul">Press Escape to go back.</span></p>
+  <details class="regles">
+  <summary>How it works</summary>
+  <h3 id="noyau-rust">The Rust kernel</h3>
+  <div class="prose">
+    <p>Rouille is my hobby kernel, written in Rust for i686 (32-bit x86). These features were rechecked on 27 October 2026:</p>
+    <ul>
+      <li><strong>Boot</strong> : a Multiboot ELF file with no standard library (<code>no_std</code>), loaded at 1 MiB, installing its own GDT in protected mode.</li>
+      <li><strong>Memory</strong> : a first-fit allocator with coalescing free lists, tested on the host computer and exercised at boot.</li>
+      <li><strong>Interrupts</strong> : IDT, PIC controller and PIT timer; interrupt-driven PS/2 keyboard and mouse.</li>
+      <li><strong>Display</strong> : the kernel configures the Bochs DISPI video card at 800×600 and finds its linear framebuffer on the PCI bus.</li>
+      <li><strong>Desktop</strong> : windows, an in-memory notepad, 9×9 Minesweeper, a CMOS clock and DOONT_Rouille (a first-person game rendered at half resolution).</li>
+    </ul>
+    <p>What it lacks: processes, disks, networking and memory protection between applications. It is an experiment, not a security boundary: none of MajorTakito depends on it.</p>
+    <p><a href="/noyau/">The kernel in your browser (dedicated page)</a> — starts only when you click, around 3.6 MB to download (uncompressed).</p>
+    <p><a href="#creations-rouille">About the Rouille project</a></p>
+  </div>
+  <figure class="capture"><img src="/assets/rouille-bureau-qemu.png" width="800" height="600" loading="lazy" alt="Screenshot of the Rouille desktop booted in QEMU on 22 October 2026: Notepad and About windows on a blue-green background, with a clock in the taskbar."><figcaption>Rouille desktop booted in QEMU on 22 October 2026.</figcaption></figure>
+</details>
+</section>
+  
+<section id="contact" class="rubrique" aria-labelledby="t-contact">
+  <p class="rubrique__sur">The letter</p>
+  <h2 id="t-contact">Contact</h2>
+  <p class="prose">Have a project, an internship or work-study opportunity, or a question? Write to me — I reply personally. For a quote, a few lines are enough: what you want to do, who it&#39;s for and when you need it.</p>
+  <ul class="contact__adresses"><li><span class="courriel"><a class="tako-bouton tako-bouton--principal" href="#contact" data-courriel="390e061b171ef0cbfdf2d4c6c5da92a5b8" data-courriel-texte>contact [at] oktako.fr</a> <button type="button" class="tako-bouton courriel__copier" data-courriel-copier="390e061b171ef0cbfdf2d4c6c5da92a5b8" hidden>Copy</button></span></li><li><span class="courriel"><a class="tako-bouton tako-bouton--principal" href="#contact" data-courriel="3600061b1313ebe2e1b7c5c3c1c0ddb1ae91bfb2878498d561667d" data-courriel-texte>lantenois.edouard [at] gmail.com</a> <button type="button" class="tako-bouton courriel__copier" data-courriel-copier="3600061b1313ebe2e1b7c5c3c1c0ddb1ae91bfb2878498d561667d" hidden>Copy</button></span></li></ul>
+  <p class="contact__principal"><a class="tako-bouton bouton--plein" href="#contact" data-courriel="390e061b171ef0cbfdf2d4c6c5da92a5b8" data-objet="Quote request" data-corps="Hello,
+
+What I want to do: 
+Who it&#39;s for: 
+When I need it: 
+What already exists: 
+
+">Request a quote</a> <span class="contact__rdv"><a class="tako-bouton" href="https://cal.com/oktako/premier-echange" rel="noopener" aria-describedby="contact-rdv-precision">Have a coffee with me</a><span class="contact__precision" id="contact-rdv-precision">15-minute video call</span></span></p>
+  <p class="contact__question"><button type="button" class="tako-bouton"  data-pieuvre-question aria-haspopup="dialog" hidden>Any questions?</button></p>
+  <ul class="contact__liens"><li><a href="https://github.com/Dantenos" rel="noopener">GitHub</a></li><li><a href="https://www.linkedin.com/in/edouard-lantenois" rel="noopener">LinkedIn</a></li><li><a href="https://studio.oktako.fr/" rel="noopener">Clé &amp; Cadre</a></li><li><a href="/en/cv.html">Printable CV</a></li></ul>
+</section>
+</main>
+
+<footer class="pied">
+  <ul class="pied__adresses" aria-label="Write"><li><span class="courriel"><a class="" href="#contact" data-courriel="390e061b171ef0cbfdf2d4c6c5da92a5b8" data-courriel-texte>contact [at] oktako.fr</a> <button type="button" class="tako-bouton courriel__copier" data-courriel-copier="390e061b171ef0cbfdf2d4c6c5da92a5b8" hidden>Copy</button></span></li><li><span class="courriel"><a class="" href="#contact" data-courriel="3600061b1313ebe2e1b7c5c3c1c0ddb1ae91bfb2878498d561667d" data-courriel-texte>lantenois.edouard [at] gmail.com</a> <button type="button" class="tako-bouton courriel__copier" data-courriel-copier="3600061b1313ebe2e1b7c5c3c1c0ddb1ae91bfb2878498d561667d" hidden>Copy</button></span></li></ul>
+  <p class="pied__pourboire"><a href="https://ko-fi.com/majortakito" rel="noopener">Buy me a coffee</a></p>
+  <p class="pied__film"><a href="/en/film.html">The film</a> : the octopus spills the coffee. Watch it again whenever you like.</p>
+  <p>Edouard LANTENOIS EI · SIRET 130 811 144 00018 · <a href="/mentions-legales.html">Legal notice (in French)</a> · <a href="/en/confidentialite.html">Privacy</a> · No cookies or requests to other sites without your click (the question sent to the octopus&#39;s AI, ia.oktako.fr).</p>
+  <p>Scene: an original creation, modelled and lit in Blender with a versioned script and baked lighting. Renderer: three.js (MIT). The 3D workshop uses 8.4 MB on desktop and recent phones, 7.3 MB in the lightweight version (less powerful devices, data saving, or reduced motion on phones), uncompressed. It loads after the page, with one mood matching your local time. First visit, including the page and offline copy : 10,0 MB at most. Each of the 3 other moods (1.9 MB at most) downloads only when the sky changes or you choose it ; the Rouille kernel (3.6 MB), only when you click ; the OctoSnake game (4.2 MB), only when you launch it ; lens-drawer videos, only when you hover over their lens ; the coffee film (10.2 MB), only when you drop the sugar or press play. The screen&#39;s introduction video loads after the room, once the screen is visible. The full version with sound loads only when clicked. The Animations setting stops the loop.</p>
+</footer>
+
+<nav class="onglets" aria-label="Sections (mobile)"><ul><li><a href="#qui-suis-je" data-destination="qui-suis-je">Background</a></li><li><a href="#creations" data-destination="creations">Projects</a></li><li><a href="#services" data-destination="services">Services</a></li><li><a href="#carnet" data-destination="carnet">Journal</a></li><li><a href="#jouer" data-destination="jouer">Rouille</a></li><li><a href="#contact" data-destination="contact">Contact</a></li></ul></nav>
+
+<aside class="panneau" id="panneau" role="dialog" aria-modal="false" aria-labelledby="panneau-titre" hidden>
+  <div class="panneau__tete">
+    <span class="panneau__poignee" aria-hidden="true"></span>
+    <p class="panneau__objet" id="panneau-objet"></p>
+    <button type="button" class="tako-bouton panneau__fermer" id="panneau-fermer">Back to the desk <kbd class="clavier-seul">Escape</kbd></button>
+  </div>
+  <div class="panneau__corps" id="panneau-corps"></div>
+</aside>
+<template id="cafe-propositions" data-film="film/film.json" data-film-complet="22.04" data-film-extrait="11.88" data-film-ambiances="nuit" data-flaque-rendez-vous="Prendre un café avec moi" data-sucre-invite="Un sucre ?" data-sucre-libelle="Ajouter un sucre"><a class="tasse__proposition" href="https://cal.com/oktako/premier-echange" rel="noopener" data-proposition="rendez-vous" hidden>Have a coffee with me: a 15-minute video call</a><p class="tasse__proposition tasse__merci" data-proposition="merci" data-apres-sucre hidden>Thank you!</p></template>
+<template id="pied-panneau"><div class="panneau__pied"><a class="tako-bouton tako-bouton--principal" href="#contact" data-courriel="390e061b171ef0cbfdf2d4c6c5da92a5b8" data-courriel-nom="Email ">Send an email</a><a class="tako-bouton panneau__suivant" href="#contact" data-suivant>Next section</a></div></template>
+<button type="button" class="bulle__bouton" title="Ask me a question" aria-label="Ask me a question" data-pieuvre-question aria-haspopup="dialog" hidden>?</button><aside class="bulle" id="bulle" role="dialog" aria-modal="false" aria-labelledby="bulle-titre" data-passerelle="https://ia.oktako.fr" hidden>
+  <div class="bulle__tete"><h2 class="bulle__titre" id="bulle-titre" tabindex="-1">Ask me a question</h2><button type="button" class="bulle__fermer" id="bulle-fermer" aria-label="Close the bubble"><span aria-hidden="true">×</span></button></div>
+  <p class="bulle__pourboire" id="bulle-pourboire" data-geste="She holds out a tiny cup." hidden><a href="https://ko-fi.com/majortakito" rel="noopener">Buy me a coffee ?<span aria-hidden="true"> ☕</span></a></p>
+  <p class="bulle__note">I answer with word-for-word passages from this website. Nothing leaves your browser. <a class="bulle__rencontrer" href="#creations-pieuvre" data-rencontre hidden>Meet the mascot</a></p>
+  <div class="bulle__profils" role="group" aria-labelledby="bulle-profils-titre"><p class="bulle__groupe" id="bulle-profils-titre">What brings you here?</p><div class="bulle__ligne-profils"><button type="button" class="bulle__profil" data-profil="client" aria-pressed="false">I&#39;m a client</button><button type="button" class="bulle__profil" data-profil="investisseur" aria-pressed="false">I&#39;m an investor</button><button type="button" class="bulle__profil" data-profil="recruteur" aria-pressed="false">I&#39;m hiring</button></div></div>
+  <div class="bulle__suite" id="bulle-suite" hidden>
+    <form class="bulle__form" id="bulle-form"><label class="bulle__etiquette" for="bulle-question">Your question</label><div class="bulle__ligne"><input class="bulle__champ" id="bulle-question" type="text" maxlength="200" autocomplete="off" enterkeyhint="send"><button type="submit" class="tako-bouton tako-bouton--principal bulle__demander">Ask</button></div></form>
+    <div class="bulle__reponse" id="bulle-reponse" role="status" aria-live="polite" data-cherche="Searching the drawers…" data-panne="My memory couldn&#39;t load. Édouard can still reply." data-source="Read it on the site:" data-autres="Other questions"></div>
+    <div class="bulle__suggestions"><ul class="bulle__liste" data-groupe="client" hidden><li><button type="button" class="bulle__suggestion" data-bulle-question="Can you create a 3D mascot?">Can you create a 3D mascot?</button></li><li><button type="button" class="bulle__suggestion" data-bulle-question="How much does a website cost?">How much does a website cost?</button></li><li><button type="button" class="bulle__suggestion" data-bulle-question="How does a project work?">How does a project work?</button></li><li><button type="button" class="bulle__suggestion" data-bulle-question="Do you work with AI?">Do you work with AI?</button></li></ul><ul class="bulle__liste" data-groupe="investisseur" hidden><li><button type="button" class="bulle__suggestion" data-bulle-question="What tools already exist?">What tools already exist?</button></li><li><button type="button" class="bulle__suggestion" data-bulle-question="What is your working method?">What is your working method?</button></li><li><button type="button" class="bulle__suggestion" data-bulle-question="What services are available online?">What services are available online?</button></li><li><button type="button" class="bulle__suggestion" data-bulle-question="How are the tools tested?">How are the tools tested?</button></li></ul><ul class="bulle__liste" data-groupe="recruteur" hidden><li><button type="button" class="bulle__suggestion" data-bulle-question="When are you available?">When are you available?</button></li><li><button type="button" class="bulle__suggestion" data-bulle-question="What programming languages do you use?">What programming languages do you use?</button></li><li><button type="button" class="bulle__suggestion" data-bulle-question="What is your background?">What is your background?</button></li><li><button type="button" class="bulle__suggestion" data-bulle-question="Have you worked on a team project?">Have you worked on a team project?</button></li></ul></div>
+    <p class="bulle__ecrire"><a class="tako-bouton" href="#contact" data-courriel="390e061b171ef0cbfdf2d4c6c5da92a5b8" data-courriel-nom="Write to Édouard : ">Write to Édouard</a><span data-groupe="recruteur" hidden> <a class="tako-bouton" href="/en/cv.html">View CV</a></span></p>
+    <div class="bulle__ia" id="bulle-ia-bloc" hidden>
+    <button type="button" class="tako-bouton" id="bulle-ia">Ask the AI (3 tries)</button>
+    <p class="bulle__mention">You are talking to AI (Mistral), not Édouard. It answers for the octopus using this site&#39;s content; nothing it says is a promise. Three questions per visitor, sent to Mistral, then kept for 30 days with your chosen profile to understand what visitors ask. Your IP address is stored only as a salted hash, deleted within 7 days. Please don&#39;t include personal information. <a href="/en/confidentialite.html#ia">What is sent, and to whom</a></p>
+  </div>
+  <p class="bulle__mention bulle__repos" id="bulle-ia-repos" role="status" hidden>The octopus is resting. Come back tomorrow; meanwhile, she can answer with passages from the site.</p>
+  <p class="bulle__mention" id="bulle-ia-fin" data-avertissement="You are talking to AI: check its answer against the sources." hidden>You&#39;ve used your AI tries. The octopus is still here to help.</p>
+  </div>
+  <div class="bulle__rencontre" id="bulle-rencontre" data-titre="Meet the mascot" data-phrase-film="You&#39;ve just seen her film. Here, she reacts to your gestures in 3D. I created her model, animations and web integration." hidden>
+    <p class="bulle__phrase" id="bulle-rencontre-phrase" data-phrase="Here, she reacts to your gestures in 3D. I created her model, animations and web integration.">Here, she reacts to your gestures in 3D. I created her model, animations and web integration.</p>
+    <p class="bulle__mention">A character created and animated in Blender, interactive here in 3D.</p>
+    <figure class="bulle__repli" id="bulle-repli" hidden><img src="/cadres/pieuvre.webp" alt="The little red octopus in her beret, sitting on the desk&#39;s drawer unit." width="480" height="360" loading="lazy" decoding="async"><figcaption>3D isn&#39;t available here: this is an image of the little octopus.</figcaption></figure>
+    <div class="bulle__actions" role="group" aria-label="Meet the mascot">
+      <button type="button" class="bulle__action" data-rencontre-action="essayer" aria-expanded="false" aria-controls="bulle-reactions">Try her reactions</button>
+      <a class="bulle__action" href="#creations-pieuvre" data-rencontre-lien>How I made her</a>
+      <button type="button" class="bulle__action" data-rencontre-action="offre" aria-expanded="false" aria-controls="bulle-offre">A mascot for my website</button>
+    </div>
+    <div class="bulle__reactions" id="bulle-reactions" hidden>
+      <p class="bulle__aide" data-tactile="Touch her: she waves.">Move the pointer: she follows you with her eyes. Touch her: she waves.</p>
+      <p class="bulle__mention" id="bulle-fige" hidden>Animations are off: she holds her pose. Turn “Animations” back on to see her react.</p>
+      <div class="bulle__ligne-reactions"><button type="button" class="bulle__reaction" data-reaction="regard">She looks at me</button><button type="button" class="bulle__reaction" data-reaction="salut">She waves to me</button><button type="button" class="bulle__reaction" data-reaction="montrer">She shows me where to write</button></div>
+    </div>
+    <div class="bulle__offre" id="bulle-offre" hidden>
+      <p>I create 3D mascots like her for your website: the model, animations and web integration, at a fixed price.</p>
+      <p class="bulle__ecrire"><a class="tako-bouton" href="#services-mascotte" data-rencontre-lien>Read the offer</a><a class="tako-bouton tako-bouton--principal" href="#contact" data-courriel="390e061b171ef0cbfdf2d4c6c5da92a5b8" data-objet="A 3D mascot for my website" data-corps="Hello,
+
+What I want to do: 
+Who it&#39;s for: 
+When I need it: 
+What already exists: 
+
+" data-courriel-nom="Let&#39;s talk about your mascot : ">Let&#39;s talk about your mascot</a></p>
+    </div>
+    <div class="bulle__pied"><button type="button" class="bulle__question" data-rencontre-action="question">Ask a question about the site</button><button type="button" class="tako-bouton bulle__accueil" id="bulle-accueil">Back to the welcome screen<span class="clavier-seul"> · Escape</span></button></div>
+  </div>
+  <fieldset class="bulle__chapeaux" id="bulle-chapeaux" hidden><legend>My hat</legend><div class="bulle__ligne-chapeaux" id="bulle-chapeaux-liste"></div></fieldset>
+</aside>
+<div class="annonce" aria-live="polite" id="annonce"></div>
+<div class="maj" id="maj" role="region" aria-label="Site update" aria-live="polite" hidden><p>A new version of the site is ready. Your notes will be kept.</p><button type="button" class="tako-bouton tako-bouton--principal" id="maj-ok">Update</button><button type="button" class="tako-bouton" id="maj-plus-tard">Later</button></div>
+</body>
+</html>

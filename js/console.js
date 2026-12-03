@@ -19,18 +19,18 @@ const BANDE = 56;
 const icone = (d) => `<svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true" focusable="false">${DESSINS[d].flatMap((l, j) => [...l].map((c, i) => (c === '#' ? `<rect x="${i}" y="${j}" width="1" height="1"/>` : ''))).join('')}</svg>`;
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const heure = (m) => m.toTimeString().slice(0, 5);
-const date = (m) => m.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+const date = (m) => m.toLocaleDateString(document.documentElement.lang === 'en' ? 'en-GB' : 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
 
 // Le corps d'une appli : statut, citation de sa source, texte, captures, lien. Rien d'autre.
 function corps(a) {
-  if (a.galerie) return `<div class="tk-vignettes">${APPLIS.flatMap((x) => x.medias || []).map((m) => `<img src="console/${esc(m.src)}" alt="${esc(m.alt)}" loading="lazy">`).join('')}</div>`;
+  if (a.galerie) return `<div class="tk-vignettes">${APPLIS.flatMap((x) => x.medias || []).map((m) => `<img src="${esc(new URL('../console/' + m.src, import.meta.url).href)}" alt="${esc(m.alt)}" loading="lazy">`).join('')}</div>`;
   if (a.reglages) return `<p>Le tube de la console :</p><div class="tk-choix"><button type="button" class="tk-bascule" data-reglage="balayage" aria-pressed="true">Lignes de balayage</button></div><p>Les animations suivent le réglage « Animations » de la pièce.</p>`;
-  const lien = a.lien ? `<a class="tk-action" href="${esc(a.lien.href)}"${a.lien.externe ? ' target="_blank" rel="noopener"' : ''}>${esc(a.lien.libelle)}</a>` : '';
+  const lien = a.lien ? `<a class="tk-action" href="${esc(a.lien.href.startsWith('#') ? a.lien.href : new URL(a.lien.href, new URL('../', import.meta.url)).href)}"${a.lien.externe ? ' target="_blank" rel="noopener"' : ''}>${esc(a.lien.libelle)}</a>` : '';
   const grand = !a.medias?.length && a.icone ? `<div class="tk-grand-icone">${icone(a.icone)}</div>` : '';
   const [premier, ...autres] = a.medias || [];
   return `${a.statut ? `<p class="tk-statut">${esc(a.statut)}</p>` : ''}${a.citation ? `<blockquote>« ${esc(a.citation)} »</blockquote>` : ''}${grand}`
-    + `${premier ? `<img src="console/${esc(premier.src)}" alt="${esc(premier.alt)}" loading="lazy">` : ''}${(a.texte || []).map((t) => `<p>${esc(t)}</p>`).join('')}`
-    + `${autres.length ? `<div class="tk-vignettes">${autres.map((m) => `<img src="console/${esc(m.src)}" alt="${esc(m.alt)}" loading="lazy">`).join('')}</div>` : ''}${lien}`;
+    + `${premier ? `<img src="${esc(new URL('../console/' + premier.src, import.meta.url).href)}" alt="${esc(premier.alt)}" loading="lazy">` : ''}${(a.texte || []).map((t) => `<p>${esc(t)}</p>`).join('')}`
+    + `${autres.length ? `<div class="tk-vignettes">${autres.map((m) => `<img src="${esc(new URL('../console/' + m.src, import.meta.url).href)}" alt="${esc(m.alt)}" loading="lazy">`).join('')}</div>` : ''}${lien}`;
 }
 
 export function creerConsolePoche({ scene, mouvementReduit, annoncer, telephone, auRetour }) {
@@ -143,7 +143,7 @@ export function creerConsolePoche({ scene, mouvementReduit, annoncer, telephone,
         annoncer(`${a.nom} lancé. Échap pour revenir au bureau de la console.`);
       } catch { echec(a, `${a.nom} n’a pas pu se charger.`); }
     }, { once: true });
-    cadre.src = a.jeu.src + (mouvementReduit() ? '?reduit=1' : '');
+    cadre.src = new URL('../' + a.jeu.src, import.meta.url).href + (mouvementReduit() ? '?reduit=1' : '');
     racine.append(cadre); poserJeu();
     $('.tk-reposer').textContent = texteEchap('← Quitter le jeu · Échap');
     scene()?.pause(true);

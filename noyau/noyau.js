@@ -178,8 +178,8 @@
         conteneur: $('[data-touches]'),
         envoyer: codes => instance.keyboard_send_scancodes(codes),
         actif: () => !partie?.bloque() && !ecran.hidden && [320, 640].includes(ecran.querySelector('canvas').width),
-        suspendre: () => { souris.boutons = [false, false, false]; instance.bus.send('mouse-click', souris.boutons); instance.stop(); },
-        reprendre: () => { if (emu === instance && !document.hidden && !partie?.bloque()) instance.run(); },
+        suspendre: () => { souris.boutons = [false, false, false]; instance.bus.send('mouse-click', souris.boutons); instance.stop(); audio.suspendre(); },
+        reprendre: () => { if (emu === instance && !document.hidden && !partie?.bloque()) { audio.reprendre(); instance.run(); } },
       });
       // La bascule des touches tactiles vit dans le panneau des touches : un bouton posé sur l'écran du jeu avalerait la souris qui
       // vise ce coin (tests/plongee.mjs, tests/souris.mjs). Le panneau est refait à chaque lancement, on y remet donc le bouton.
@@ -190,8 +190,8 @@
         parent: document.getElementById('jeu'),
         tactile: () => window.DoontMobile.tactileSeul(matchMedia),
         relacher: () => { clavierJeu?.clavier.relacher(); mobileJeu?.relacher(); souris.boutons=[false,false,false];instance.bus.send('mouse-click',souris.boutons); },
-        suspendre: () => instance.stop(),
-        reprendre: () => { if(emu===instance && !document.hidden && !clavierJeu?.reglageOuvert()){sonde.etat='pret';souris.sure=false;instance.run();} },
+        suspendre: () => { instance.stop(); audio.suspendre(); },
+        reprendre: () => { if(emu===instance && !document.hidden && !clavierJeu?.reglageOuvert()){sonde.etat='pret';souris.sure=false;audio.reprendre();instance.run();} },
         retour: async () => {
           await arreter('Merci d’avoir joué.');
           if(window.parent!==window)window.parent.postMessage({type:'doont-retour'},location.origin);
@@ -212,7 +212,8 @@
         if (actuel !== generation) return;
         try {
           paquets = window.DoontPaquets.brancher(instance, carte);
-          window.TakoGpu.brancher(instance, carte, ralentiSon);
+          audio.brancher(instance);
+          window.TakoGpu.brancher(instance, carte, audio.ralenti);
           instance.run();
         } catch (e) { echec('périphériques du jeu indisponibles : ' + e.message); }
       });
@@ -245,56 +246,15 @@
     }
   }
 
-  // --- Son HD : coupé par défaut, pack Opus chargé au premier clic sur « Son », jamais au chargement de la page. ---
-  // Le jeu n'envoie qu'un événement par port (le ralenti) et demande le paquet du niveau : la page n'a rien d'autre à écouter.
-  const AMBIANCES = { 1: 'quai-orage-boucle', 2: 'forge-boucle' };
-  let audio = null, sonVoulu = false, minuteurSon = 0, ralentiActif = false;
-  const ralentiSon = { regler(demande) {
-    const voulu = demande !== 0;
-    if (voulu === ralentiActif) return;
-    ralentiActif = voulu;
-    if (audio && sonVoulu) audio.pack.jouer(voulu ? 'ralenti-entree' : 'ralenti-sortie');
-  } };
-  function majAmbiance() {
-    if (!audio) return;
-    const niveau = sonVoulu && emu && sonde.etat === 'pret' && paquets ? paquets.mesures.niveau : 0;
-    for (const [n, nom] of Object.entries(AMBIANCES)) {
-      if (Number(n) === niveau) audio.pack.boucle(nom, 1); else audio.pack.arreterBoucle(nom);
-    }
-  }
-  const libelleSon = (ko) => 'Son : ' + (sonVoulu ? 'activé' : 'coupé') + ' (pack ' + ko + (audio?.charge ? '' : ', chargé au premier clic') + ')';
-  boutonSon.addEventListener('click', async () => {
-    sonVoulu = !sonVoulu;
-    boutonSon.setAttribute('aria-pressed', String(sonVoulu));
-    if (!sonVoulu) {
-      if (audio) { audio.pack.couper(); audio.ctx.suspend(); }
-      boutonSon.textContent = libelleSon(boutonSon.dataset.poids);
-      return;
-    }
-    boutonSon.textContent = libelleSon(boutonSon.dataset.poids);
-    try {
-      if (!audio) {
-        const { creerPack } = await import('../js/pack-sons.js');
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const sortie = ctx.createGain(); sortie.gain.value = 0.8; sortie.connect(ctx.destination);
-        audio = { ctx, pack: creerPack({ racine: '../sons/', contexte: () => ctx, sortie: () => sortie }), charge: false };
-      }
-      await audio.ctx.resume();
-      const r = await audio.pack.activer();
-      audio.charge = true;
-      boutonSon.dataset.poids = Math.round(r.octets / 1000) + ' Ko réels';
-      boutonSon.textContent = libelleSon(boutonSon.dataset.poids);
-      clearInterval(minuteurSon); minuteurSon = setInterval(majAmbiance, 500); majAmbiance();
-    } catch (e) {
-      sonVoulu = false; boutonSon.setAttribute('aria-pressed', 'false');
-      boutonSon.textContent = 'Son indisponible (pack non chargé)';
-    }
-  });
+  // Le port SON1 relie les événements effectivement joués aux sons déjà livrés avec le noyau.
+  const nouveauContexte = () => new (window.AudioContext || window.webkitAudioContext)();
+  const audio = window.DoontAudio.monter({bouton:boutonSon,api:window.DoontSons,
+    manifeste:window.DoontSonsManifeste,nouveauContexte,
+    ralenti:window.DoontRalenti.creer({nouveauContexte})});
 
   async function arreter(message, erreur) {
     generation++;
-    if (audio) for (const nom of Object.values(AMBIANCES)) audio.pack.arreterBoucle(nom);
-    ralentiActif = false;
+    audio.arreter();
     clearTimeout(minuteur);
     const e = emu;
     tailleJeu?.disconnect(); tailleJeu = null;
@@ -330,6 +290,7 @@
   }
 
   document.addEventListener('visibilitychange', () => {
+    if (document.hidden) audio.couper();
     if (!emu) return;
     if (document.hidden) {
       if (telephone()) arreter('Arrêté : la page est passée en arrière-plan sur un téléphone. Relancez quand vous voulez.');
@@ -341,7 +302,7 @@
     }
   });
   // Quitter la page libère tout, même si le navigateur la garde en cache d'historique.
-  addEventListener('pagehide', () => { if (emu) arreter('Arrêté.'); });
+  addEventListener('pagehide', () => { audio.arreter(); if (emu) arreter('Arrêté.'); });
 
   // Un moteur corrompu échoue dans une promesse interne à v86 : on la rattrape pour arrêter tout de suite,
   // au lieu d'attendre le délai de démarrage.
@@ -350,7 +311,7 @@
 
   // Une petite interface de cycle de vie pour la plongée, sans exposer l'émulateur.
   window.__noyauInterface={lancer,arreter:()=>arreter('Arrêté, mémoire libérée.'),pauser:()=>{
-    if(emu){try{emu.stop();}catch(x){/* moteur déjà arrêté */}sonde.etat='pause';souris.sure=false;}
+    if(emu){audio.suspendre();try{emu.stop();}catch(x){/* moteur déjà arrêté */}sonde.etat='pause';souris.sure=false;}
   }};
   bouton.addEventListener('click', lancer);
   fermer.addEventListener('click', () => arreter('Arrêté, mémoire libérée.'));

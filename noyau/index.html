@@ -6,13 +6,17 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="../icones/favicon-32.png" type="image/png">
 <link rel="stylesheet" href="../css/charte.css"><link rel="stylesheet" href="../css/theme.css"><link rel="stylesheet" href="noyau.css"><link rel="stylesheet" href="doont-fps.css"><link rel="stylesheet" href="doont-mobile.css">
-<script type="application/json" id="qualification">{"ok":true,"raison":"","date":"2026-11-25"}</script>
+<script type="application/json" id="qualification">{"ok":true,"raison":"","date":"2026-12-02"}</script>
 <script src="doont-paquets.js" defer></script>
 <script src="tako-gpu.js" defer></script>
 <script src="doont-clavier.js" defer></script>
 <script src="doont-fps.js" defer></script>
 <script src="doont-mobile.js" defer></script>
 <script src="doont-partie.js" defer></script>
+<script src="doont-sons-manifeste.js" defer></script>
+<script src="doont-sons.js" defer></script>
+<script src="doont-ralenti.js" defer></script>
+<script src="doont-audio.js" defer></script>
 <script src="noyau.js" defer></script>
 </head>
 <body>
@@ -28,13 +32,13 @@
     <li>Sur téléphone et tablette, des touches tactiles s'affichent d'elles-mêmes : joystick à gauche (il naît sous le pouce), visée en glissant à droite, tir et actions en boutons ronds, crayon pour déplacer ou redimensionner les boutons. Deux joysticks permettent de bouger et viser ; le bouton de tir est séparé. Les commandes tactiles restent réservées aux écrans tactiles.</li>
     <li>Une aventure courte : le Quai, puis la victoire et le retour au portfolio.</li>
     <li>Depuis le bureau : Démarrer → DOONT_Rouille. ZQSD / WASD pour se déplacer ; flèches pour avancer, reculer et tourner ; Ctrl pour tirer, E pour ouvrir, Espace pour sauter, C pour le sablier.</li>
-    <li>Le son est <strong>coupé par défaut</strong> : le bouton « Son » télécharge alors un pack d'environ 344 Ko (effets et ambiances générés avec ElevenLabs, licence au registre du site). Il ne touche pas au téléchargement initial.</li>
+    <li>Le son est <strong>coupé par défaut</strong> : le bouton « Son » active les tirs, pas, portes et musique du Quai. Les sons se chargent selon les actions, après votre clic (10,2 Mo au maximum pour la collection complète). Créations ElevenLabs déjà livrées avec le jeu ; aucun son dans le téléchargement initial.</li>
     <li>Un jouet, pas une frontière de sécurité : rien de MajorTakito ne repose sur ce noyau.</li>
   </ul>
   <div class="n-commandes">
     <button type="button" data-lancer disabled>Démarrer le noyau</button>
     <button type="button" data-fermer hidden>Arrêter et libérer la mémoire</button>
-    <button type="button" data-son data-poids="344 Ko" aria-pressed="false" title="Sons ElevenLabs de DOONT (ralenti, ambiances des niveaux 1 et 2), coupés par défaut">Son : coupé (pack 344 Ko, chargé au premier clic)</button>
+    <button type="button" data-son aria-pressed="false" title="Activer les sons du jeu, chargés selon les actions">Son : coupé</button>
   </div>
   <p class="n-etat" data-etat role="status" aria-live="polite">Vérification…</p>
   <div id="jeu">

@@ -4,7 +4,7 @@
 // page. Fermée, plafonnée ou en panne, elle le dit en une phrase (« la pieuvre se repose ») et la voie A répond : le serveur
 // peut tomber, rien n'en dépend.
 const $ = (s, r = document) => r.querySelector(s);
-const INDEX = new URL('../modele/pieuvre-index.json', import.meta.url);
+const INDEX = new URL(document.documentElement.lang === 'en' ? '../en/modele/pieuvre-index.json' : '../modele/pieuvre-index.json', import.meta.url);
 // La mémoire des essais ne fait pas foi (le serveur compte) : elle évite seulement de montrer un bouton qui sera refusé. Elle ne
 // dit « fini » que quand le serveur a dit qu'il ne reste plus d'essai (essais_restants à 0, ou 429 deja-pose). Avant les trois
 // essais (28/11/2026) la page y écrivait '1' dès la première réponse : cette ancienne valeur ne ferme plus rien, car le serveur,
@@ -123,7 +123,7 @@ export function creerBulle({ annoncer, surLien, vue, approcher, eloigner, rencon
     if (blocIa) blocIa.hidden = false;
     if (finIa) finIa.hidden = true;
     if (reposIa) reposIa.hidden = true;
-    if (boutonIa && Number.isInteger(n) && n > 0) boutonIa.textContent = libelleIa.replace(/\d+ essais?/, `${n} ${n > 1 ? 'essais' : 'essai'}`);
+    if (boutonIa && Number.isInteger(n) && n > 0) boutonIa.textContent = libelleIa.replace(/\d+ (?:essais?|tries|try)/, `${n} ${document.documentElement.lang === 'en' ? (n > 1 ? 'tries' : 'try') : (n > 1 ? 'essais' : 'essai')}`);
   }
   async function sonderIa() {
     if (!passerelle || iaSondee) return;

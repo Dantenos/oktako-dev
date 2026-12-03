@@ -39,6 +39,12 @@ html.sans-js .barre, body.lecture .barre { position: sticky; background: var(--m
 .barre__nav a:hover { background: color-mix(in srgb, var(--mt-scene-papier) 12%, transparent); }
 .barre__nav a[aria-current="true"] { border-color: currentColor; }
 .barre__reglages { display: flex; gap: 6px; }
+/* Le lien de langue garde le contraste de la barre ; sur téléphone, les réglages occupent déjà sa largeur. */
+.barre .langue { color: inherit; flex-shrink: 0; }
+html:not(.sans-js):not(.sans-scene) body:not(.lecture) .barre .langue { color: #f2e5d1; background: #10242e; }
+@media (max-width: 760px) {
+  html:not(.sans-js):not(.sans-scene) body:not(.lecture) .barre .langue { position: absolute; right: 14px; top: calc(100% + 4px); }
+}
 .reglage { white-space: nowrap; }
 @media (min-width: 761px) and (max-width: 1365px) { .barre__nom { display: none; } }
 /* Panneau ouvert : la page ne défile plus derrière (le panneau défile seul), ce qui évite que l'ancre ne la déplace. */

@@ -76,7 +76,7 @@ export function creerPlongee({ scene, mouvementReduit, auRetour, annoncer }) {
     verre=document.createElement('div');verre.className='plongee__verre';verre.setAttribute('aria-hidden','true');
     elementEtat=document.createElement('p');elementEtat.className='plongee__etat';elementEtat.setAttribute('role','status');
     const aide=document.createElement('p');aide.className='plongee__aide';aide.textContent='Rouille · Rust i686 · 32 Mio invités + 8 Mio vidéo · ZQSD / WASD · touches réglables dans le jeu · ';
-    licences=document.createElement('a');licences.href='noyau/';licences.target='_blank';licences.rel='noopener';licences.textContent='Fonctionnement, licences et sources';
+    licences=document.createElement('a');licences.href=new URL('../noyau/',import.meta.url).href;licences.target='_blank';licences.rel='noopener';licences.textContent='Fonctionnement, licences et sources';
     aide.append(licences);
     cadre=document.createElement('iframe');cadre.className='plongee__cadre';cadre.title='Bureau Rouille : menu Démarrer, notes, démineur et DOONT_Rouille';
     racine.append(controle,ecranComplet,elementEtat,aide,verre);document.body.append(racine);
@@ -101,11 +101,11 @@ export function creerPlongee({ scene, mouvementReduit, auRetour, annoncer }) {
     // Une iframe inaccessible ne signale pas toujours son échec : le HEAD donne un retour honnête,
     // et le délai couvre une coupure entre cette vérification et la navigation elle-même.
     requete=new AbortController();
-    fetch('noyau/?immersion=1',{method:'HEAD',cache:'no-store',signal:requete.signal}).then(r=>{
+    fetch(new URL('../noyau/?immersion=1',import.meta.url).href,{method:'HEAD',cache:'no-store',signal:requete.signal}).then(r=>{
       if(jeton!==annule)return;
       if(!r.ok)throw new Error('page indisponible');
       // Aucun de ces accès n'existe hors de entrer(), donc jamais avant le clic.
-      cadre.src='noyau/?immersion=1';racine.prepend(cadre);requete=null;
+      cadre.src=new URL('../noyau/?immersion=1',import.meta.url).href;racine.prepend(cadre);requete=null;
     }).catch(()=>{if(jeton===annule)echouer('Impossible de charger la page Rouille. Vérifiez la connexion puis revenez au bureau.');});
     delai=setTimeout(()=>{
       // Le délai juge le noyau, pas la carte graphique : un Rouille prêt attend la fin d'un travelling lent.

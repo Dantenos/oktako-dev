@@ -14,7 +14,7 @@ export function preparerAffiche(ambiance) {
     Object.assign(photo.style, { width: `${a.largeur}px`, height: `${a.hauteur}px`, left: `${a.x}px`, top: `${a.y}px` });
     // Le grand fichier ne sert que si les pixels réellement visibles le demandent.
     const hd = a.largeur * Math.min(devicePixelRatio || 1, 2) > CAPTURES[a.pose].largeur / 2;
-    const src = `affiche/${ambiance}-${a.pose}${hd ? '-hd' : ''}.webp`;
+    const src = new URL(`../affiche/${ambiance}-${a.pose}${hd ? '-hd' : ''}.webp`, import.meta.url).href;
     if (adresse === src) return;
     adresse = src; const n = ++serie, image = new Image(); image.src = src;
     image.decode().then(() => {

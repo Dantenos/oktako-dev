@@ -141,7 +141,7 @@ export async function creerScene({ conteneur, contenu, rappels, ciel: cielInitia
 
   // Le profil allégé (et ?textures=legeres) reçoit les textures à demi-résolution : quatre fois moins d'octets.
   const leger = allege || parametres.get('textures') === 'legeres';
-  const baseModele = new URL('modele/', document.baseURI).href;
+  const baseModele = new URL('../../modele/', import.meta.url).href;
   const atelier = await chargerAtelier(baseModele, { leger, ambiance: cielInitial?.ambiance || 'nuit' });
   const D = atelier.desc;
 
