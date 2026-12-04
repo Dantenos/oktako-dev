@@ -149,6 +149,10 @@ html.mouvement-reduit .point__rond::after { animation: none; opacity: .5; }
 .point__etiquette span { color: var(--tako-texte-secondaire); }
 .point:hover .point__etiquette, .point:focus-visible .point__etiquette, .point[data-actif="true"] .point__etiquette, body.etiquettes .point .point__etiquette { opacity: 1; transform: translate(calc(-50% + var(--decalage, 0px)), 0); }
 .point:focus-visible { outline: none; }
+/* Les tableaux restent joignables au clavier même hors du champ de la caméra : leur lien vient dans la vue pendant le focus. */
+.points:has(.point[data-objet^="cadre:"][data-cache="true"]:focus-visible) { z-index: 11; }
+.point[data-objet^="cadre:"][data-cache="true"]:focus-visible { position: fixed; left: 50%; top: 180px; transform: none !important; opacity: 1; visibility: visible; pointer-events: auto; z-index: 20; }
+.point[data-objet^="cadre:"][data-cache="true"]:focus-visible .point__etiquette { --decalage: 0px; top: auto; bottom: 46px; opacity: 1; width: max-content; max-width: calc(100vw - 24px); white-space: normal; }
 /* Le focus d'un point : l'anneau de la lampe, posé entre deux fins liserés sombres qui le tiennent à 3:1 sur tout fond, ciel de jour compris. */
 /* Tout dans le même calque : un contour du rond passerait sous ce pseudo-élément, le liseré sombre le recouvrirait. Le contour transparent reste pour les couleurs forcées. */
 .point:focus-visible .point__rond { outline: 2px solid transparent; outline-offset: 10px; }
@@ -472,7 +476,7 @@ html:not(.sans-js):not(.sans-scene) .intro__contact { display: none; }
 
 /* Menu : rien avant l'entrée (sauf au clavier), puis quelques mots en capitales fines. */
 html.scene-prete body:not(.exploration) :is(.barre__nav, .barre__ecrire, .barre__reglages) { opacity: 0; pointer-events: none; }
-html.scene-prete body:not(.exploration) :is(.barre__nav, .barre__ecrire, .barre__reglages):focus-within { opacity: 1; pointer-events: auto; }
+html.scene-prete body:not(.exploration) :is(.barre__nav, .barre__ecrire, .barre__reglages):focus-within { opacity: 1; pointer-events: auto; transition: none; }
 html:not(.sans-js):not(.sans-scene) :is(.barre__nav, .barre__ecrire, .barre__reglages) { transition: opacity .6s ease .15s; }
 @media (min-width: 761px) {
   html:not(.sans-js):not(.sans-scene) .barre { background: none; padding-top: max(16px, env(safe-area-inset-top)); text-shadow: 0 1px 12px var(--mt-scene-nuit); }

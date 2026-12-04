@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-c9cWh0L8tUkhZd3eXDwT/EUidfb34FvaG0VekZ1Nz2E='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; font-src 'self' data:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#E8282B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -183,9 +183,9 @@
 <div id="fps" class="hidden"></div>
 <div id="tuto" class="hidden"></div>
 
-<div id="tutoPrompt" class="overlay hidden">
+<div id="tutoPrompt" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="tutoTitre">
   <div class="card small">
-    <h2 data-i18n="tuto.promptTitle">🐙 Première plongée ?</h2>
+    <h2 id="tutoTitre" data-i18n="tuto.promptTitle">🐙 Première plongée ?</h2>
     <p data-i18n="tuto.promptText"></p>
     <button id="tutoStart" data-i18n="tuto.start">Commencer</button>
     <button id="tutoSkip" class="alt" data-i18n="tuto.skip">Passer</button>

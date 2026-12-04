@@ -28,6 +28,7 @@
   let clavierJeu = null;
   let mobileJeu = null;
   let partie = null, ligneSerie = "", tailleJeu = null;
+  let acces = null;
   const bascule = document.querySelector('[data-bascule-touches]');
   let minuteur = 0;
   let serie = '';
@@ -130,6 +131,80 @@
   // Pour la recette et le diagnostic : modèle de la page, sans aucune commande.
   sonde.souris = () => ({ x: souris.x, y: souris.y, sure: souris.sure });
 
+  function commandesAccessibles(instance) {
+    const c = ecran.querySelector('canvas'), immersion = document.body.classList.contains('n-immersion');
+    const zone = document.createElement('div'); zone.className = 'n-commandes n-commandes-invite';
+    zone.setAttribute('role', 'group'); zone.setAttribute('aria-label', 'Commandes de Rouille');
+    ecran.before(zone);
+    const creer = (texte, action) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = texte; b.addEventListener('click', action); zone.append(b); return b; };
+    const envoyer = codes => instance.keyboard_send_scancodes(codes);
+    let clic = 0;
+    const bureau = creer('Ouvrir DOONT_Rouille', () => {
+      // Le même clic PS/2 que sur l'icône ; aucune adresse mémoire privée de l'invité.
+      envoyerDelta(-(c.width + 400), -(c.height + 400)); envoyerDelta(64, 190);
+      souris.x = 64; souris.y = 190; souris.sure = true;
+      instance.bus.send('mouse-click', [true, false, false]);
+      // L'invité doit observer l'appui entre deux lectures PS/2, comme pour le clic réel de la recette.
+      clearTimeout(clic);
+      clic = setTimeout(() => { instance.bus.send('mouse-click', [false, false, false]); clic = 0; }, 160);
+      c.focus({ preventScroll: true });
+    });
+    let joue = false, detruit = false, image = 0, sortieDemandee = false;
+    function choisir(hd) {
+      // Le menu peint est l'autorité : le visiteur a pu changer le choix au clavier ou au pad.
+      // Les deux libellés occupent x=76..180 et 180..244 dans l'image logique 320×200.
+      const pixels = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+      const maximum = (a, b) => {
+        let m = 0;
+        for (let y = 120; y < 128; y++) for (let x = a; x < b; x++) {
+          const i = (Math.floor(y * c.height / 200) * c.width + Math.floor(x * c.width / 320)) * 4;
+          m = Math.max(m, pixels[i] + pixels[i + 1] + pixels[i + 2]);
+        }
+        return m;
+      };
+      const selectionHD = maximum(180, 244) > maximum(76, 180);
+      if (selectionHD !== hd) envoyer([0x23, 0xa3]);
+      envoyer([0x1c, 0x9c]); c.focus({ preventScroll: true });
+    }
+    const allegee = creer('Jouer en qualité Allégée', () => choisir(false));
+    const hd = creer('Jouer en qualité HD', () => choisir(true));
+    function actualiser() {
+      if (detruit) return;
+      const pret = sonde.etat === 'pret', surBureau = c.width === 800;
+      if (surBureau) joue = false;
+      bureau.hidden = !pret || !surBureau;
+      allegee.hidden = hd.hidden = !pret || joue || ![320, 640].includes(c.width);
+      zone.hidden = bureau.hidden && allegee.hidden;
+      // Le retour VGA retire le plein écran tactile après Échap : le bouton focalisé doit suivre ce changement de mise en page.
+      if (sortieDemandee) {
+        if (document.activeElement === fermer) fermer.scrollIntoView({ block: 'center' });
+        if (surBureau || document.activeElement !== fermer) sortieDemandee = false;
+      }
+      image = requestAnimationFrame(actualiser);
+    }
+    // v86 écoute toute la fenêtre : seule la surface du noyau lui prête le clavier.
+    const regler = () => instance.keyboard_set_status(document.activeElement === c);
+    const navigation = e => {
+      if (e.key === 'Tab') {
+        clavierJeu?.clavier.relacher(); envoyer([0xaa, 0xb6]);
+        instance.keyboard_set_status(false);
+      } else if (e.key === 'Escape' && e.target === c && !immersion) {
+        clavierJeu?.clavier.relacher(); envoyer([1, 0x81]);
+        // Le jeu tactile masque les commandes de page ; les rendre avant de leur confier le focus.
+        fermer.parentElement.classList.add('n-commandes-sortie');
+        sortieDemandee = true; fermer.focus();
+      } else regler();
+    };
+    document.addEventListener('focusin', regler);
+    // La capture précède l'adaptateur ; Tab garde son action native et la plongée reçoit toujours l'événement.
+    window.addEventListener('keydown', navigation, true);
+    regler(); actualiser();
+    return {
+      recevoir(ligne) { if (/^doont : edition /.test(ligne)) joue = true; },
+      detruire() { detruit = true; clearTimeout(clic); cancelAnimationFrame(image); document.removeEventListener('focusin', regler); window.removeEventListener('keydown', navigation, true); zone.remove(); },
+    };
+  }
+
   async function verifierFichiers() {
     // Un HEAD par fichier avant de réserver la mémoire : un fichier manquant arrête tout, avec son nom.
     for (const [nom, url] of Object.entries(FICHIERS)) {
@@ -174,8 +249,10 @@
         autostart: false,
       });
       const instance = emu;
+      acces = commandesAccessibles(instance);
       clavierJeu = window.DoontClavier.monter({
         conteneur: $('[data-touches]'),
+        surface: ecran.querySelector('canvas'),
         envoyer: codes => instance.keyboard_send_scancodes(codes),
         actif: () => !partie?.bloque() && !ecran.hidden && [320, 640].includes(ecran.querySelector('canvas').width),
         suspendre: () => { souris.boutons = [false, false, false]; instance.bus.send('mouse-click', souris.boutons); instance.stop(); audio.suspendre(); },
@@ -222,7 +299,7 @@
       emu.add_listener('download-error', (e) => echec('téléchargement impossible : ' + ((e && e.file_name) || 'fichier')));
       emu.add_listener('serial0-output-byte', (b) => {
         const caractere = String.fromCharCode(b);
-        if(caractere==='\n') { partie?.recevoir(ligneSerie.trim());ligneSerie=''; }
+        if(caractere==='\n') { acces?.recevoir(ligneSerie.trim());partie?.recevoir(ligneSerie.trim());ligneSerie=''; }
         else { ligneSerie=(ligneSerie+caractere).slice(-256); }
         serie += caractere;
         if (serie.length > 4096) serie = serie.slice(-4096);
@@ -237,7 +314,7 @@
           try { emu.bus.send('mouse-click', [false, false, false]); } catch (x) { /* souris absente : rien à réaligner */ }
           // Le pointeur de Rouille suit exactement le vrai : un seul curseur reste visible, le sien.
           ecran.querySelector('canvas').style.cursor = 'none';
-          dire('Noyau démarré. Cliquez dans l\u2019écran puis utilisez clavier et souris. DOONT : ZQSD / WASD ; réglage des touches dans le panneau Touches.');
+          dire('Noyau démarré. Cliquez dans l\u2019écran puis utilisez clavier et souris. Tab ou Maj+Tab rejoignent les commandes de la page ; Échap rend les commandes. DOONT : ZQSD / WASD ; réglage des touches dans le panneau Touches.');
         }
       });
       minuteur = setTimeout(() => echec('le noyau n\u2019a pas signalé son démarrage en ' + DELAI_PRET_MS / 1000 + ' s'), DELAI_PRET_MS);
@@ -258,6 +335,7 @@
     clearTimeout(minuteur);
     const e = emu;
     tailleJeu?.disconnect(); tailleJeu = null;
+    acces?.detruire(); acces = null;
     partie?.detruire(); partie = null;
     mobileJeu?.detruire(); mobileJeu = null;
     if (clavierJeu) clavierJeu.detruire();
@@ -278,6 +356,7 @@
     ecran.querySelector('.n-texte').textContent = '';
     ecran.hidden = true;
     fermer.hidden = true;
+    fermer.parentElement.classList.remove('n-commandes-sortie');
     sonde.etat = erreur ? 'erreur' : 'arrete';
     dire(message, erreur);
     const raison = raisonDeBlocage();

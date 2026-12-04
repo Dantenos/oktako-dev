@@ -79,7 +79,7 @@
     };
   }
 
-  function monter({ conteneur, envoyer, actif, suspendre = () => {}, reprendre = () => {}, stockage }) {
+  function monter({ conteneur, envoyer, actif, surface, suspendre = () => {}, reprendre = () => {}, stockage }) {
     const doc = conteneur.ownerDocument, win = doc.defaultView;
     if (!stockage) { try { stockage = win.localStorage; } catch (_) { /* La session reste jouable. */ } }
     const clavier = creer({ envoyer, actif, stockage });
@@ -116,6 +116,8 @@
         return;
       }
       if (e.target?.nodeType && details.contains(e.target)) { e.stopImmediatePropagation(); return; }
+      // Une touche sur une commande de la page doit activer cette commande, sans entrer dans le jeu.
+      if (surface && e.target !== surface) { clavier.relacher(); return; }
       if (clavier.traiter(e, bas)) { e.preventDefault(); e.stopImmediatePropagation(); }
     };
     const bas = traiter(true), haut = traiter(false), relacher = () => clavier.relacher();

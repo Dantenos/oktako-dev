@@ -89,7 +89,15 @@ export function creerPlongee({ scene, mouvementReduit, auRetour, annoncer }) {
       const w=cadre.contentWindow;
       // Une répétition d'un Échap tenu depuis le jeu tombe sur le bureau revenu : elle ne doit pas tout fermer.
       w.document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!jeuAuPremierPlan()){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)revenir();}},true);
-      w.document.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();(e.shiftKey?licences:controle).focus();}},true);
+      w.document.addEventListener('keydown',e=>{
+        if(e.key!=='Tab'||e.target.closest?.('[role="dialog"]'))return;
+        e.preventDefault();
+        // Les commandes HTML du bureau invité appartiennent à la boucle, même quand son image vient du tube 3D.
+        const ordre=[...w.document.querySelectorAll('.n-commandes-invite button')].filter(b=>!b.hidden&&!b.parentElement.hidden).concat(source).filter(Boolean);
+        const j=ordre.indexOf(w.document.activeElement)+(e.shiftKey?-1:1);
+        if(j>=0&&j<ordre.length)ordre[j].focus({preventScroll:true});
+        else (e.shiftKey?licences:controle).focus();
+      },true);
       const raison=w.__noyau?.raison;
       if(raison){echouer(raison);return;}
       if(!api())throw new Error('page du noyau indisponible');
@@ -157,7 +165,11 @@ export function creerPlongee({ scene, mouvementReduit, auRetour, annoncer }) {
       const ordre=[controle,ecranComplet&&!ecranComplet.hidden?ecranComplet:null,licences].filter(Boolean);
       const j=ordre.indexOf(document.activeElement)+(e.shiftKey?-1:1);
       if(j>=0&&j<ordre.length)ordre[j].focus();
-      else if(phase==='dedans'){cadre?.contentWindow.focus();source?.focus();}
+      else if(phase==='dedans'){
+        cadre?.contentWindow.focus();
+        const premiere=[...cadre.contentDocument.querySelectorAll('.n-commandes-invite button')].find(b=>!b.hidden&&!b.parentElement.hidden);
+        (e.shiftKey?source:premiere||source)?.focus({preventScroll:true});
+      }
       else ordre[(j+ordre.length)%ordre.length]?.focus();
     }
   },true);

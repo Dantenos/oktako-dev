@@ -36,3 +36,8 @@ body.n-immersion { background: #030608; overflow: hidden; }
 .n-touches button { min-height: 44px; margin: 3px; padding: 6px 10px; }
 .n-touches summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
 .n-immersion .n-page > .n-touches { display: block; position: fixed; z-index: 5; right: 8px; top: 64px; max-width: min(36rem, calc(100vw - 16px)); max-height: calc(100vh - 80px); overflow: auto; }
+/* Les commandes doublent le canevas sans cacher son menu ; dans le tube, elles apparaissent au focus clavier. */
+.n-immersion .n-commandes-invite { position: fixed; z-index: 6; left: 8px; bottom: 8px; margin: 0; }
+.n-immersion .n-commandes-invite:not(:focus-within) { clip-path: inset(100%); }
+/* La règle tactile contient :not(#jeu) : sa spécificité ne doit pas masquer la sortie demandée au clavier. */
+.doont-mobile .n-page > .n-commandes-sortie { display: flex !important; margin: 0; padding: 8px; }
