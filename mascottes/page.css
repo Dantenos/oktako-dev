@@ -1,0 +1,40 @@
+/* La campagne reste lisible sans scène 3D ni animation ; ses règles ne touchent aucune autre page. */
+.page-mascottes { background:var(--tako-fond); color:var(--tako-texte); font-size:1rem; line-height:1.65; }
+.page-mascottes a { color:inherit; text-underline-offset:.25em; }
+.page-mascottes a:focus-visible, .page-mascottes button:focus-visible { outline:3px solid var(--tako-attente); outline-offset:5px; }
+.mascottes__barre,.mascottes,.mascottes__pied { width:min(1120px,calc(100% - 3rem)); margin-inline:auto; }
+.mascottes__barre { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1.5rem 0; border-bottom:1px solid var(--tako-bord); }
+.mascottes__barre a { min-height:48px; display:inline-flex; align-items:center; flex-wrap:wrap; }
+.mascottes__barre a:last-child { padding:.5rem; }
+.mascottes__saut { position:absolute; top:-100px; left:1rem; padding:1rem; background:var(--tako-fond); z-index:20; }
+.mascottes__saut:focus { top:0; }
+.mascottes > section { margin-block:4.5rem; }
+.mascottes__entree { display:grid; grid-template-columns:1fr 1.05fr; gap:3rem; align-items:center; }
+.mascottes h1 { font-size:clamp(2.2rem,4.2vw,3.8rem); line-height:1.08; letter-spacing:-.035em; margin:.6rem 0 1.5rem; max-width:15ch; }
+.mascottes h2 { font-size:clamp(1.7rem,2.7vw,2.4rem); line-height:1.2; margin-bottom:1rem; }
+.mascottes h3 { font-size:1.3rem; line-height:1.3; }
+.mascottes__sur { font-weight:700; color:var(--tako-attente); }
+.mascottes__intro { font-size:1.15rem; }
+.mascottes__note { font-size:.95rem; }
+.mascottes__appel { background:#b82019; color:#fff !important; border:1px solid #f98b80; min-height:48px; padding:.8rem 1.2rem; margin-block:.6rem; font-weight:700; }
+.mascottes__film { margin:0; min-width:0; }
+.mascottes__film img { width:100%; height:auto; display:block; border-radius:.6rem; border:1px solid var(--tako-bord); }
+.mascottes__film figcaption { margin-top:1rem; font-size:1rem; }
+.mascottes__film button { display:block; min-height:48px; margin-block:1rem; }
+.mascottes__film button[hidden] { display:none; }
+.mascottes__film a { display:inline-block; padding:.5rem 0; }
+.mascottes__preuves { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 3rem; }
+.mascottes__preuves article { border-top:1px solid var(--tako-bord); padding:1.8rem 0; }
+.mascottes__preuves a,.mascottes__equi a { display:inline-block; padding:.65rem 0; min-height:48px; }
+.mascottes__equi { border-left:3px solid var(--tako-attente); padding-left:1.5rem; max-width:65ch; }
+.mascottes__etapes { padding-left:1.5rem; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2.5rem; }
+.mascottes__etapes li::marker { color:var(--tako-attente); font-weight:bold; }
+.mascottes__fin { border-top:1px solid var(--tako-bord); padding-top:2rem; }
+.mascottes__pied { padding-block:2rem; border-top:1px solid var(--tako-bord); font-size:1rem; }
+.mascottes__pied a { display:inline-block; padding-block:.65rem; }
+@media (max-width:760px) {
+ .mascottes__entree,.mascottes__preuves,.mascottes__etapes { grid-template-columns:1fr; gap:1.5rem; }
+ .mascottes > section { margin-block:2.7rem; }
+ .mascottes__barre span { display:none; }
+ .mascottes__etapes { gap:.8rem; }
+}

@@ -4,7 +4,7 @@
 // Une version installée prend la main tout de suite (skipWaiting) : en attente, elle laissait l'ancien cache servir les fichiers tant
 // qu'un onglet restait ouvert, recharger n'y changeait rien (31/10 : un visiteur revenu voyait encore l'ancienne scène). C'est la page
 // qui choisit le moment de recharger (app.js) : jamais pendant qu'on écrit ; les notes, dans IndexedDB, ne sont pas touchées par le cache.
-const VERSION = '51c4913000f7';
+const VERSION = 'df573bc87171';
 const ANGLAIS = self.location.pathname.endsWith('/en/sw.js');
 const PREFIXE = ANGLAIS ? 'majortakito-en-' : 'majortakito-fr-';
 const CACHE = PREFIXE + VERSION;
